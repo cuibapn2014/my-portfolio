@@ -7,275 +7,954 @@
   <title>Manh Tuan Nguyen — Fullstack Software Engineer</title>
   <meta name="description"
     content="Middle Fullstack Engineer and Team Lead in Ho Chi Minh City, building web and mobile products with Laravel, NestJS, React, and Flutter.">
+  <meta name="theme-color" content="#0A0D0B" id="theme-color">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+IDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSIjMEEwRDBCIi8+IDxyZWN0IHg9IjYuNSIgeT0iNi41IiB3aWR0aD0iNTEiIGhlaWdodD0iNTEiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNBN0NEQkEiIHN0cm9rZS1vcGFjaXR5PSIuMzgiLz4gPHRleHQgeD0iMzIiIHk9IjQwIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjUwMCIgbGV0dGVyLXNwYWNpbmc9Ii41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQTdDREJBIj5NVDwvdGV4dD4gPC9zdmc+">
+  <link rel="apple-touch-icon"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+IDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSIjMEEwRDBCIi8+IDxyZWN0IHg9IjYuNSIgeT0iNi41IiB3aWR0aD0iNTEiIGhlaWdodD0iNTEiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNBN0NEQkEiIHN0cm9rZS1vcGFjaXR5PSIuMzgiLz4gPHRleHQgeD0iMzIiIHk9IjQwIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjUwMCIgbGV0dGVyLXNwYWNpbmc9Ii41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjQTdDREJBIj5NVDwvdGV4dD4gPC9zdmc+">
   <meta property="og:title" content="Manh Tuan Nguyen — Fullstack Software Engineer">
   <meta property="og:description"
     content="Building software that runs reliably — from travel booking platforms to property management systems.">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Work+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet">
+  <script>
+    /* Apply the stored theme before first paint to avoid a flash. */
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <style>
+    /* ============================================================
+       DESIGN TOKENS
+       ============================================================ */
     :root {
-      --bg: #F6F3EC;
-      --bg-2: #EFEAE0;
-      --ink: #1F241F;
-      --muted: #66675C;
-      --muted-2: #8C8D7F;
-      --line: #DFD9C9;
-      --teal: #2F5D50;
-      --gold: #B9902E;
-      --maxw-text: 720px;
-      --maxw-wide: 980px;
+      color-scheme: dark;
+
+      /* surfaces */
+      --bg: #0A0D0B;
+      --bg-elev: #0E1210;
+      --surface: #121714;
+      --surface-2: #171D19;
+      --surface-3: #1D2420;
+
+      /* type colors */
+      --ink: #ECE8DE;
+      --ink-2: #CFCBBF;
+      --muted: #9CA096;
+      --muted-2: #7F857C;
+
+      /* lines */
+      --line: rgba(236, 232, 222, .09);
+      --line-2: rgba(236, 232, 222, .16);
+      --line-3: rgba(236, 232, 222, .26);
+
+      /* accents */
+      --accent: #A7CDBA;
+      --accent-deep: #2F5D50;
+      --accent-ink: #0A0D0B;
+      --gold: #C9A24A;
+      --teal: var(--accent);
+
+      /* composites derived from theme colors */
+      --ink-rgb: 236, 232, 222;
+      --bg-rgb: 10, 13, 11;
+      --accent-rgb: 167, 205, 186;
+      --gold-rgb: 201, 162, 74;
+      --accent-soft: rgba(var(--accent-rgb), .35);
+      --accent-wash: rgba(var(--accent-rgb), .07);
+      --accent-glow: rgba(var(--accent-rgb), .16);
+      --accent-halo: rgba(var(--accent-rgb), .04);
+      --ink-wash: rgba(var(--ink-rgb), .025);
+      --ink-wash-2: rgba(var(--ink-rgb), .02);
+      --bar-base: rgba(var(--ink-rgb), .10);
+      --header-bg: rgba(var(--bg-rgb), .78);
+      --panel-bg: rgba(var(--bg-rgb), .96);
+      --media-filter: var(--media-filter);
+      --media-filter-hover: saturate(1);
+      --grid-diagram-fill: rgba(var(--accent-rgb), .055);
+      --grid-diagram-stroke: rgba(var(--accent-rgb), .32);
+      --grid-soft-fill: rgba(var(--ink-rgb), .025);
+      --shadow: rgba(0, 0, 0, .9);
+
+      /* layout */
+      --maxw: 1160px;
+      --maxw-text: 68ch;
+      --gutter: clamp(20px, 5vw, 40px);
+      --nav-h: 68px;
+
+      /* spacing scale */
+      --s-1: 4px;
+      --s-2: 8px;
+      --s-3: 12px;
+      --s-4: 16px;
+      --s-5: 24px;
+      --s-6: 32px;
+      --s-7: 48px;
+      --s-8: 64px;
+      --s-9: 96px;
+      --s-10: 128px;
+
+      /* radii */
+      --r-xs: 4px;
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 18px;
+      --r-pill: 999px;
+
+      /* type */
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+      /* motion */
+      --ease: cubic-bezier(.22, .61, .36, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      --dur: .22s;
+    }
+
+    /* Light theme: same token contract, warm paper palette */
+    [data-theme="light"] {
+      color-scheme: light;
+
+      --bg: #F7F4EC;
+      --bg-elev: #F2EEE4;
+      --surface: #FBF9F3;
+      --surface-2: #F1EDE2;
+      --surface-3: #E8E3D5;
+
+      --ink: #1B211D;
+      --ink-2: #343B36;
+      --muted: #5C625B;
+      --muted-2: #646A61;
+
+      --line: rgba(27, 33, 29, .12);
+      --line-2: rgba(27, 33, 29, .2);
+      --line-3: rgba(27, 33, 29, .32);
+
+      --accent: #25604F;
+      --accent-deep: #1E4D40;
+      --accent-ink: #F7F4EC;
+      --gold: #8A6415;
+
+      --ink-rgb: 27, 33, 29;
+      --bg-rgb: 247, 244, 236;
+      --accent-rgb: 37, 96, 79;
+      --gold-rgb: 138, 100, 21;
+      --accent-soft: rgba(var(--accent-rgb), .3);
+      --accent-wash: rgba(var(--accent-rgb), .05);
+      --accent-glow: rgba(var(--accent-rgb), .12);
+      --accent-halo: rgba(var(--accent-rgb), .05);
+      --ink-wash: rgba(var(--ink-rgb), .03);
+      --ink-wash-2: rgba(var(--ink-rgb), .025);
+      --bar-base: rgba(var(--ink-rgb), .12);
+      --header-bg: rgba(var(--bg-rgb), .82);
+      --panel-bg: rgba(var(--bg-rgb), .97);
+      --media-filter: var(--media-filter-hover);
+      --media-filter-hover: saturate(1.04);
+      --grid-diagram-fill: rgba(var(--accent-rgb), .06);
+      --grid-diagram-stroke: rgba(var(--accent-rgb), .3);
+      --grid-soft-fill: rgba(var(--ink-rgb), .03);
+      --shadow: rgba(27, 33, 29, .18);
+    }
+
+    /* ============================================================
+       BASE
+       ============================================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--ink);
-      font-family: 'Work Sans', sans-serif;
+      font-family: var(--font-sans);
       font-size: 17px;
+      font-weight: 400;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ambient light + fine grain, purely decorative */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 78% -12%, var(--accent-glow), transparent 62%),
+        radial-gradient(700px 420px at 6% 8%, rgba(var(--gold-rgb), .055), transparent 60%);
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    body > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
     }
 
     a {
       color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
     }
 
     ::selection {
-      background: var(--teal);
-      color: #fff;
+      background: var(--accent);
+      color: var(--accent-ink);
     }
 
-    .serif {
-      font-family: 'Fraunces', serif;
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: var(--r-sm);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: top .18s var(--ease);
+    }
+
+    .skip-link:focus {
+      top: 16px;
     }
 
     .wrap {
-      max-width: var(--maxw-wide);
-      margin: 0 auto;
-      padding: 0 32px;
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
     }
 
-    .col {
-      max-width: var(--maxw-text);
+    .serif {
+      font-family: var(--font-display);
     }
 
+    .inline-link {
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent-soft);
+      transition: border-color var(--dur) var(--ease);
+    }
+
+    .inline-link:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* enlarge tap targets without disturbing line layout */
+    .case-role a,
+    .fact dd a,
+    .back-top {
+      padding-block: 11px;
+    }
+
+    @media (max-width: 860px) {
+      nav.links a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    /* ============================================================
+       TYPOGRAPHY PRIMITIVES
+       ============================================================ */
     .eyebrow {
-      font-family: 'Work Sans', sans-serif;
-      font-weight: 600;
-      font-size: 12.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--teal);
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
 
     .eyebrow::before {
       content: '';
       width: 26px;
       height: 1px;
-      background: var(--teal);
+      flex: none;
+      background: currentColor;
+      opacity: .6;
     }
 
+    .lede {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.2rem, 2.1vw, 1.5rem);
+      line-height: 1.55;
+      letter-spacing: -.005em;
+      color: var(--ink-2);
+      max-width: 58ch;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       HEADER / NAV
+       ============================================================ */
     header.nav {
-      padding: 28px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    }
+
+    header.nav.scrolled {
+      border-bottom-color: var(--line);
+      background: var(--header-bg);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
     }
 
     header.nav .wrap {
+      min-height: var(--nav-h);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: var(--s-5);
     }
 
     .brand {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: 19px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-xs);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .02em;
+      color: var(--accent);
+      background: var(--surface);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: var(--s-5);
     }
 
     nav.links {
       display: flex;
-      gap: 30px;
+      align-items: center;
+      gap: 26px;
     }
 
     nav.links a {
+      position: relative;
       font-size: 14px;
       color: var(--muted);
-      text-decoration: none;
+      padding-block: 6px;
+      transition: color var(--dur) var(--ease);
     }
 
-    nav.links a:hover {
-      color: var(--teal);
+    nav.links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur) var(--ease);
     }
 
-    @media (max-width:640px) {
-      nav.links {
-        display: none;
-      }
+    nav.links a:hover,
+    nav.links a[aria-current="true"] {
+      color: var(--ink);
     }
 
-    .hero {
-      padding: 64px 0 88px;
+    nav.links a:hover::after,
+    nav.links a[aria-current="true"]::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cv {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 7px 12px;
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-pill);
+      transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .nav-cv:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      padding: 3px;
+      background: var(--surface);
+      flex: none;
+    }
+
+    .lang-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex: none;
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        background var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent);
+      border-color: var(--line-3);
+      transform: rotate(-12deg);
+    }
+
+    .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    [data-theme="light"] .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    [data-theme="light"] .theme-toggle .icon-moon {
+      display: block;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-sm);
+      background: transparent;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--ink);
+      transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:first-child {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:last-child {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    .nav-panel {
+      display: none;
       border-bottom: 1px solid var(--line);
+      background: var(--panel-bg);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-panel.open {
+      display: block;
+    }
+
+    .nav-panel .wrap {
+      padding-block: var(--s-4) var(--s-5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-panel a {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-panel a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-panel a span:last-child {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-2);
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      padding: clamp(48px, 7vw, 92px) 0 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
     }
 
     h1.headline {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
-      line-height: 1.18;
-      max-width: 820px;
-      letter-spacing: -0.005em;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.35rem, 5.4vw, 4.15rem);
+      line-height: 1.06;
+      letter-spacing: -.022em;
+      max-width: 20ch;
+      margin-top: 22px;
+      text-wrap: balance;
     }
 
     h1.headline em {
       font-style: italic;
-      color: var(--teal);
+      font-weight: 300;
+      color: var(--accent);
+      display: inline;
     }
 
     .subline {
       margin-top: 28px;
-      font-size: 19px;
+      font-size: 17px;
+      line-height: 1.75;
       color: var(--muted);
-      max-width: 600px;
-      line-height: 1.7;
+      max-width: 54ch;
     }
 
-    .hero-meta {
-      margin-top: 44px;
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 28px 36px;
+      gap: 12px;
+      margin-top: 34px;
     }
 
-    .hero-meta-label {
-      font-size: 11.5px;
+    .hero-cta {
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-2);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+      cursor: pointer;
+      background: transparent;
+      transition: color var(--dur) var(--ease), background var(--dur) var(--ease),
+        border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+
+    .btn .arw {
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .btn:hover .arw {
+      transform: translate(2px, -2px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-ghost {
+      color: var(--ink-2);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* fact card */
+    .hero-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px -1px auto auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle at top right, var(--accent-glow), transparent 68%);
+      pointer-events: none;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: .1em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      color: var(--accent);
+      position: relative;
+    }
+
+    .status .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      animation: pulse 3s var(--ease) infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 3px var(--accent-glow);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px var(--accent-halo);
+      }
+    }
+
+    .facts {
+      position: relative;
+    }
+
+    .fact {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact:last-child {
+      border-bottom: none;
+    }
+
+    .fact dt {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
       color: var(--muted-2);
       margin-bottom: 5px;
     }
 
-    .hero-meta-val {
-      font-size: 15px;
+    .fact dd {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
     }
 
-    .hero-meta-val a:hover {
-      color: var(--teal);
+    .fact dd a {
+      transition: color var(--dur) var(--ease);
     }
 
+    .fact dd a:hover {
+      color: var(--accent);
+    }
+
+    /* stats rail */
     .stats-strip {
-      display: flex;
-      flex-wrap: wrap;
-      margin-top: 48px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .stat-item {
-      flex: 1;
-      min-width: 140px;
-      padding: 22px 24px;
-      border-right: 1px solid var(--line);
-    }
-
-    .stat-item:last-child {
-      border-right: none;
-    }
-
-    .stat-num {
-      font-family: 'Fraunces', serif;
-      font-size: 2rem;
-      font-weight: 500;
-      color: var(--teal);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .stat-label {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    @media (max-width:600px) {
-      .stats-strip {
-        flex-direction: column;
-      }
-
-      .stat-item {
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .stat-item:last-child {
-        border-bottom: none;
-      }
-    }
-
-    section {
-      padding: 80px 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin-top: clamp(40px, 6vw, 72px);
+      border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
 
-    section:last-of-type {
-      border-bottom: none;
+    .stat-item {
+      padding: 24px 22px 26px;
+      border-left: 1px solid var(--line);
     }
 
-    .lede {
-      font-family: 'Fraunces', serif;
-      font-size: 26px;
-      font-weight: 400;
+    .stat-item:first-child {
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+      line-height: 1;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-num sup {
+      font-size: .5em;
+      color: var(--accent);
+      vertical-align: super;
+      letter-spacing: 0;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
       line-height: 1.5;
-      max-width: 760px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted-2);
     }
 
-    /* CASE STUDIES */
-    .case {
-      padding: 56px 0;
+    /* ============================================================
+       SECTION SHELL
+       ============================================================ */
+    section {
+      padding: clamp(64px, 9vw, 112px) 0;
       border-top: 1px solid var(--line);
     }
 
-    .case:first-of-type {
-      border-top: none;
-      padding-top: 0;
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-5);
+      margin-bottom: var(--s-6);
+    }
+
+    .sec-index {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      color: var(--muted-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    .sec-head + .lede {
+      margin-bottom: clamp(36px, 5vw, 56px);
+    }
+
+    /* ============================================================
+       WORK / CASE STUDIES
+       ============================================================ */
+    .case {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 0 clamp(20px, 3vw, 40px);
+      padding: clamp(40px, 5.5vw, 64px) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .case:last-child {
+      padding-bottom: 0;
+    }
+
+    .case-rail {
+      padding-top: 8px;
+    }
+
+    .case-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .1em;
+      color: var(--muted-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .case-num::after {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--line-3);
     }
 
     .case-head {
-      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .case-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
-      font-weight: 500;
-      max-width: 680px;
-      line-height: 1.3;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      line-height: 1.22;
+      letter-spacing: -.015em;
+      max-width: 34ch;
+      text-wrap: pretty;
     }
 
     .case-role {
-      margin-top: 12px;
-      font-size: 14.5px;
+      font-size: 13.5px;
+      line-height: 1.6;
       color: var(--muted);
+      max-width: 70ch;
     }
 
     .case-role b {
-      color: var(--ink);
-      font-weight: 600;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+      transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .tag:hover {
+      color: var(--ink-2);
+      border-color: var(--line-3);
     }
 
     .case-body {
@@ -284,62 +963,75 @@
 
     .case-body p {
       margin-bottom: 16px;
-      font-size: 16.5px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
     }
 
     .case-body strong {
-      font-weight: 600;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .case-body .result {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-left: 2px solid var(--accent);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      background: linear-gradient(90deg, var(--accent-wash), rgba(var(--accent-rgb), 0) 85%);
+      color: var(--ink-2);
+      font-size: 15px;
+    }
+
+    .case-body .result strong {
+      color: var(--accent);
     }
 
     .pullquote {
-      margin: 28px 0 8px;
-      padding-left: 24px;
-      border-left: 3px solid var(--gold);
-      font-family: 'Fraunces', serif;
+      margin: 26px 0;
+      padding-left: 22px;
+      border-left: 2px solid var(--gold);
+      font-family: var(--font-display);
       font-style: italic;
-      font-size: 21px;
-      color: var(--teal);
-      max-width: 600px;
+      font-weight: 300;
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
       line-height: 1.5;
+      color: var(--ink-2);
+      max-width: 56ch;
     }
 
     .case-tech {
       margin-top: 22px;
-      font-size: 12.5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.7;
+      letter-spacing: .01em;
       color: var(--muted-2);
+      max-width: 80ch;
     }
 
     .case-tech b {
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 500;
     }
 
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .tag {
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 2px;
-      background: var(--bg-2);
-      color: var(--muted);
-      border: 1px solid var(--line);
-    }
-
+    /* media */
     .case-media {
-      margin-top: 30px;
-      max-width: var(--maxw-text);
+      margin-top: 28px;
       border: 1px solid var(--line);
-      border-radius: 4px;
+      border-radius: var(--r-md);
       overflow: hidden;
-      background: #EFEAE0;
+      background: var(--surface);
+      transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+
+    .case-media:hover {
+      border-color: var(--line-3);
+      box-shadow: 0 24px 60px -32px var(--shadow);
     }
 
     .case-media .frame {
@@ -349,222 +1041,442 @@
     }
 
     .case-media img.frame {
+      aspect-ratio: 1500 / 913;
       object-fit: cover;
+      object-position: top center;
+      filter: var(--media-filter);
+      transition: transform .6s var(--ease-out), filter .6s var(--ease-out);
+    }
+
+    .case-media:hover img.frame {
+      transform: scale(1.012);
+      filter: var(--media-filter-hover);
     }
 
     .case-media-caption {
       padding: 10px 16px;
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.6;
+      letter-spacing: .01em;
       color: var(--muted-2);
       border-top: 1px solid var(--line);
-      font-style: italic;
+      background: var(--bg-elev);
     }
 
     .case-media-grid {
-      margin-top: 30px;
-      max-width: var(--maxw-text);
+      margin-top: 28px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 16px;
     }
 
     .case-media-grid .case-media {
       margin-top: 0;
     }
 
-    .case-media-grid--4 {
-      grid-template-columns: 1fr 1fr;
+    /* diagrams */
+    .diagram text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      fill: var(--muted);
+      letter-spacing: .02em;
     }
 
-    @media (max-width:600px) {
-
-      .case-media-grid,
-      .case-media-grid--4 {
-        grid-template-columns: 1fr;
-      }
+    .diagram .t-ink {
+      fill: var(--ink-2);
     }
 
-    /* CAPABILITIES */
+    .diagram .t-accent {
+      fill: var(--accent);
+      letter-spacing: .14em;
+      font-size: 9px;
+    }
+
+    .diagram .t-dim {
+      fill: var(--muted-2);
+    }
+
+    .diagram .box {
+      fill: var(--surface);
+      stroke: var(--line-2);
+      stroke-width: 1;
+    }
+
+    .diagram .box-accent {
+      fill: var(--grid-diagram-fill);
+      stroke: var(--grid-diagram-stroke);
+      stroke-width: 1;
+    }
+
+    .diagram .box-soft {
+      fill: var(--ink-wash);
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+
+    .diagram .wire {
+      stroke: var(--line-3);
+      stroke-width: 1;
+      fill: none;
+    }
+
+    .diagram .wire-dash {
+      stroke: var(--line-2);
+      stroke-width: 1;
+      stroke-dasharray: 3 4;
+      fill: none;
+    }
+
+    .diagram .bar-base {
+      fill: var(--bar-base);
+    }
+
+    .diagram .bar-accent {
+      fill: var(--accent);
+    }
+
+    .diagram .bar-gold {
+      fill: var(--gold);
+      opacity: .85;
+    }
+
+    .diagram .gridline {
+      stroke: var(--line);
+      stroke-width: 1;
+      stroke-dasharray: 2 5;
+    }
+
+    /* ============================================================
+       CAPABILITIES
+       ============================================================ */
     .cap-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 36px 48px;
-      margin-top: 8px;
-    }
-
-    @media (max-width:680px) {
-      .cap-grid {
-        grid-template-columns: 1fr;
-      }
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(32px, 5vw, 64px);
     }
 
     .cap-item {
-      padding-top: 22px;
+      padding: 26px 0 30px;
       border-top: 1px solid var(--line);
+      transition: border-color var(--dur) var(--ease);
+    }
+
+    .cap-item:hover {
+      border-top-color: var(--line-3);
+    }
+
+    .cap-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: var(--muted-2);
+      margin-bottom: 12px;
+      display: block;
     }
 
     .cap-title {
-      font-family: 'Fraunces', serif;
-      font-size: 20px;
-      font-weight: 500;
-      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.22rem;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+      margin-bottom: 8px;
+      color: var(--ink);
     }
 
     .cap-desc {
-      font-size: 15px;
+      font-size: 14.5px;
+      line-height: 1.7;
       color: var(--muted);
-      line-height: 1.65;
+      max-width: 46ch;
     }
 
-    /* STACK */
+    /* ============================================================
+       STACK
+       ============================================================ */
     .stack-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px 40px;
-      margin-top: 8px;
-    }
-
-    @media (max-width:640px) {
-      .stack-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 clamp(24px, 4vw, 48px);
     }
 
     .stack-group {
-      padding-top: 20px;
+      padding: 22px 0 26px;
       border-top: 1px solid var(--line);
     }
 
     .stack-group-title {
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .14em;
       text-transform: uppercase;
-      color: var(--muted-2);
+      color: var(--accent);
       margin-bottom: 10px;
     }
 
     .stack-list {
-      font-size: 15px;
-      color: var(--ink);
-      line-height: 1.8;
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--ink-2);
     }
 
-    /* BACKGROUND */
-    .bg-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 20px 0;
+    /* ============================================================
+       BACKGROUND
+       ============================================================ */
+    .bg-list {
       border-top: 1px solid var(--line);
-      flex-wrap: wrap;
     }
 
-    .bg-row:first-of-type {
-      border-top: none;
+    .bg-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 16px 32px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background var(--dur) var(--ease), padding-left var(--dur) var(--ease);
+    }
+
+    .bg-row:hover {
+      background: linear-gradient(90deg, var(--ink-wash), transparent 70%);
+      padding-left: 10px;
     }
 
     .bg-left b {
-      font-weight: 600;
-    }
-
-    .bg-left {
-      font-size: 15.5px;
+      font-weight: 400;
+      font-size: 16px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      letter-spacing: -.005em;
     }
 
     .bg-sub {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .bg-date {
-      font-size: 13.5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .06em;
       color: var(--muted-2);
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
+    /* ============================================================
+       CONTACT / FOOTER
+       ============================================================ */
     footer {
-      padding: 80px 0 56px;
+      padding: clamp(64px, 9vw, 112px) 0 32px;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, transparent, var(--accent-wash));
     }
 
     .cta-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(1.7rem, 3.6vw, 2.6rem);
-      font-weight: 500;
-      max-width: 600px;
-      line-height: 1.3;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.9rem, 4.6vw, 3.3rem);
+      line-height: 1.14;
+      letter-spacing: -.02em;
+      max-width: 18ch;
+      margin-top: 22px;
+      text-wrap: balance;
     }
 
     .cta-sub {
-      margin-top: 18px;
+      margin-top: 20px;
       color: var(--muted);
       font-size: 16px;
-      max-width: 520px;
+      max-width: 48ch;
     }
 
     .cta-row {
+      margin-top: 32px;
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+
+    /* CV preview */
+    .cv-block {
+      margin-top: clamp(40px, 5vw, 56px);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .cv-head {
       display: flex;
-      gap: 16px;
-      margin-top: 34px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
       flex-wrap: wrap;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .btn {
-      font-size: 14.5px;
-      padding: 13px 26px;
-      border-radius: 2px;
-      border: 1px solid var(--ink);
-      text-decoration: none;
-      display: inline-block;
-      transition: background .15s, color .15s, border-color .15s;
-    }
-
-    .btn-primary {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
-    }
-
-    .btn-primary:hover {
-      background: #274d42;
-    }
-
-    .btn-ghost {
+    .cv-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.3;
       color: var(--ink);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .foot-social {
-      margin-top: 28px;
-      display: flex;
-      gap: 20px;
-    }
-
-    .foot-social a {
+    .cv-sub {
       font-size: 13px;
       color: var(--muted);
-      text-decoration: none;
+      margin-top: 2px;
     }
 
-    .foot-social a:hover {
-      color: var(--teal);
+    .cv-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .foot-bottom {
-      margin-top: 64px;
-      font-size: 12.5px;
+    .cv-pages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px;
+      background: var(--bg-elev);
+      max-height: 760px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .cv-page {
+      position: relative;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      background: #fff;
+      transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+
+    .cv-page:hover {
+      border-color: var(--line-3);
+      transform: translateY(-2px);
+    }
+
+    .cv-page img {
+      width: 100%;
+      height: auto;
+    }
+
+    .cv-page-n {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: .1em;
+      color: var(--ink-2);
+      background: var(--panel-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      padding: 3px 8px;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (max-width: 640px) {
+      .cv-pages {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-actions {
+        width: 100%;
+      }
+
+      .cv-actions .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    .channels {
+      margin-top: clamp(48px, 6vw, 72px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid transparent;
+    }
+
+    .channel {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 18px 18px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background var(--dur) var(--ease), padding-left var(--dur) var(--ease);
+    }
+
+    .channel:hover {
+      background: var(--ink-wash-2);
+      padding-left: 8px;
+    }
+
+    .channel-k {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
       color: var(--muted-2);
     }
 
+    .channel-v {
+      font-size: 14px;
+      color: var(--ink-2);
+      overflow-wrap: anywhere;
+      transition: color var(--dur) var(--ease);
+    }
+
+    .channel:hover .channel-v {
+      color: var(--accent);
+    }
+
+    .foot-bottom {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: .06em;
+      color: var(--muted-2);
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color var(--dur) var(--ease);
+    }
+
+    .back-top:hover {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       MOTION
+       ============================================================ */
     .reveal {
       opacity: 0;
-      transform: translateY(12px);
-      transition: opacity .6s ease, transform .6s ease;
+      transform: translateY(14px);
+      transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+      transition-delay: var(--d, 0ms);
     }
 
     .reveal.in {
@@ -572,570 +1484,1027 @@
       transform: none;
     }
 
-    @media (prefers-reduced-motion:reduce) {
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
       .reveal {
         opacity: 1;
         transform: none;
+        transition: none;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
       }
     }
 
-    .lang-toggle {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 3px;
-      background: var(--bg-2);
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 36px;
+      }
+
+      .nav-cv {
+        display: none;
+      }
+
+      .stack-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    .lang-btn {
-      font-family: 'Work Sans', sans-serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 16px;
-      color: var(--muted);
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      letter-spacing: 0.03em;
-      transition: background .15s, color .15s;
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: 2;
+      }
+
+      .stats-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .stat-item {
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+      }
+
+      .stat-item:nth-child(-n+3) {
+        border-top: none;
+      }
+
+      .stat-item:nth-child(4) {
+        border-left: none;
+      }
     }
 
-    .lang-btn.active {
-      background: var(--teal);
-      color: #fff;
+    @media (max-width: 860px) {
+      nav.links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 28px;
+    @media (max-width: 760px) {
+      .case {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .case-rail {
+        padding-top: 0;
+        margin-bottom: 16px;
+      }
+
+      .cap-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .case-media-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 16px;
+      }
+
+      .stats-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat-item {
+        border-left: 1px solid var(--line);
+        padding-left: 18px;
+      }
+
+      .stat-item:nth-child(-n+3) {
+        border-top: 1px solid var(--line);
+      }
+
+      .stat-item:nth-child(1),
+      .stat-item:nth-child(3),
+      .stat-item:nth-child(5) {
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .stat-item:nth-child(1),
+      .stat-item:nth-child(2) {
+        border-top: none;
+      }
+
+      .stack-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bg-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      .channels {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-grid {
+        gap: 32px;
+      }
+
+      h1.headline {
+        max-width: none;
+      }
+
+      .cta-row .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .lang-btn {
+        padding: 5px 8px;
+      }
     }
   </style>
 </head>
 
-<body>
+<body id="top">
 
-  <header class="nav">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="site-header">
     <div class="wrap">
-      <div class="brand">Manh Tuan Nguyen</div>
+      <a class="brand" href="#top" aria-label="Manh Tuan Nguyen — home">
+        <span class="brand-mark" aria-hidden="true">MT</span>
+        <span class="brand-name">Manh Tuan Nguyen</span>
+      </a>
       <div class="nav-right">
-        <nav class="links">
+        <nav class="links" aria-label="Primary">
           <a href="#work" data-i18n="nav_work">Work</a>
           <a href="#capabilities" data-i18n="nav_cap">What I do</a>
           <a href="#stack" data-i18n="nav_stack">Stack</a>
           <a href="#background" data-i18n="nav_bg">Background</a>
           <a href="#contact" data-i18n="nav_contact">Contact</a>
         </nav>
-        <div class="lang-toggle">
-          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
-          <button class="lang-btn" data-lang="vi" onclick="setLang('vi')">VI</button>
+        <a class="nav-cv" href="assets/Manh_Tuan_Nguyen_Middle_Fullstack_Engineer_CV.pdf" download target="_blank"
+          rel="noopener">CV ↗</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en" onclick="setLang('en')" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="vi" onclick="setLang('vi')" aria-pressed="false">VI</button>
         </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"></path>
+          </svg>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel"
+          aria-label="Open menu">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <section class="hero" style="border-top:none;">
+  <div class="nav-panel" id="nav-panel">
     <div class="wrap">
-      <div class="eyebrow" data-i18n="hero_eyebrow">Fullstack Software Engineer — Ho Chi Minh City</div>
-      <h1 class="headline" data-i18n="hero_headline">I build the software that runs quietly in the background —<br>
-        <em>so the business in front of it never has to think about it.</em>
-      </h1>
-      <p class="subline" data-i18n="hero_sub">Fullstack Engineer and Team Lead building web and mobile products with Laravel, NestJS, React, and Flutter. I lead a five-member team, improve performance, and apply AI across the engineering workflow.</p>
-      <div class="hero-meta">
-        <div class="hero-meta-item">
-          <div class="hero-meta-label" data-i18n="meta_currently">Currently</div>
-          <div class="hero-meta-val" data-i18n="meta_currently_val">Fullstack Engineer, KM Digital Technology</div>
-        </div>
-        <div class="hero-meta-item">
-          <div class="hero-meta-label" data-i18n="meta_based">Based in</div>
-          <div class="hero-meta-val" data-i18n="meta_based_val">Ho Chi Minh City, Vietnam</div>
-        </div>
-        <div class="hero-meta-item">
-          <div class="hero-meta-label" data-i18n="meta_exp">Experience</div>
-          <div class="hero-meta-val" data-i18n="meta_exp_val">5+ years · Team Lead · 5-person team</div>
-        </div>
-        <div class="hero-meta-item">
-          <div class="hero-meta-label" data-i18n="meta_contact">Contact</div>
-          <div class="hero-meta-val"><a href="mailto:nmtworks.7250@gmail.com">nmtworks.7250@gmail.com</a> · <a
-              href="tel:+84399865429">+84 399 865 429</a></div>
-        </div>
-      </div>
-
-      <div class="stats-strip reveal">
-        <div class="stat-item">
-          <div class="stat-num">5+</div>
-          <div class="stat-label" data-i18n="stat1">Years of experience</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">5</div>
-          <div class="stat-label" data-i18n="stat2">Full products shipped</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">269</div>
-          <div class="stat-label" data-i18n="stat3">Platform users</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">4.62s</div>
-          <div class="stat-label" data-i18n="stat4">Vehicle data processing</div>
-        </div>
-      </div>
+      <a href="#work"><span data-i18n="nav_work">Work</span><span>01</span></a>
+      <a href="#capabilities"><span data-i18n="nav_cap">What I do</span><span>02</span></a>
+      <a href="#stack"><span data-i18n="nav_stack">Stack</span><span>03</span></a>
+      <a href="#background"><span data-i18n="nav_bg">Background</span><span>04</span></a>
+      <a href="#contact"><span data-i18n="nav_contact">Contact</span><span>05</span></a>
     </div>
-  </section>
+  </div>
 
-  <section id="work">
+  <main id="main">
+
+    <!-- ============================= HERO ============================= -->
+    <section class="hero" style="border-top:none;" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="eyebrow" data-i18n="hero_eyebrow">Fullstack Software Engineer — Ho Chi Minh City</div>
+            <h1 class="headline" id="hero-title" data-i18n="hero_headline">I build the software that runs quietly in the background —<br>
+              <em>so the business in front of it never has to think about it.</em>
+            </h1>
+            <p class="subline" data-i18n="hero_sub">Fullstack Engineer and Team Lead building web and mobile products with Laravel, NestJS, React, and Flutter. I lead a five-member team, improve performance, and apply AI across the engineering workflow.</p>
+            <div class="cta-row hero-cta">
+              <a class="btn btn-primary" href="#work"><span data-i18n="hero_cta_work">View selected work</span><span class="arw" aria-hidden="true">↓</span></a>
+              <a class="btn btn-ghost" href="#contact"><span data-i18n="hero_cta_contact">Get in touch</span><span class="arw" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <aside class="hero-card reveal" style="--d:120ms" aria-label="Profile summary">
+            <div class="status">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-i18n="hero_avail">Open to new opportunities</span>
+            </div>
+            <dl class="facts">
+              <div class="fact">
+                <dt data-i18n="meta_currently">Currently</dt>
+                <dd data-i18n="meta_currently_val">Fullstack Engineer, KM Digital Technology</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="meta_based">Based in</dt>
+                <dd data-i18n="meta_based_val">Ho Chi Minh City, Vietnam</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="meta_exp">Experience</dt>
+                <dd data-i18n="meta_exp_val">5+ years · Team Lead · 5-person team</dd>
+              </div>
+              <div class="fact">
+                <dt data-i18n="meta_contact">Contact</dt>
+                <dd><a href="mailto:nmtworks.7250@gmail.com">nmtworks.7250@gmail.com</a><br><a href="tel:+84399865429">+84 399 865 429</a></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-item reveal">
+            <div class="stat-num">5<sup>+</sup></div>
+            <div class="stat-label" data-i18n="stat1">Years of experience</div>
+          </div>
+          <div class="stat-item reveal" style="--d:60ms">
+            <div class="stat-num">5</div>
+            <div class="stat-label" data-i18n="stat2">Full products shipped</div>
+          </div>
+          <div class="stat-item reveal" style="--d:120ms">
+            <div class="stat-num">269</div>
+            <div class="stat-label" data-i18n="stat3">Platform users</div>
+          </div>
+          <div class="stat-item reveal" style="--d:180ms">
+            <div class="stat-num">4.62<sup>s</sup></div>
+            <div class="stat-label" data-i18n="stat4">Vehicle data processing</div>
+          </div>
+          <div class="stat-item reveal" style="--d:240ms">
+            <div class="stat-num">100<sup>+</sup></div>
+            <div class="stat-label" data-i18n="stat5">Companies on the logistics platform</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= WORK ============================= -->
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="eyebrow" id="work-title" data-i18n="work_eyebrow">Selected Work</div>
+          <span class="sec-index" aria-hidden="true">01 / 06</span>
+        </div>
+        <p class="lede col reveal" data-i18n="work_lede">Selected work across travel operations, property management, tourism reporting, logistics, and mobile pet care.</p>
+
+        <!-- PROJECT 1: KM Digital Travel Booking -->
+        <article class="case reveal">
+          <div class="case-rail">
+            <span class="case-num" aria-hidden="true">01</span>
+          </div>
+          <div class="case-main">
+            <div class="case-head">
+              <h3 class="case-title" data-i18n="c1_title">Leading the build of a travel booking platform, from blank page to
+                a five-person team shipping every week</h3>
+              <div class="case-role" data-i18n="c1_role"><b>Role:</b> Fullstack Engineer &amp; Tech Lead · KM Digital
+                Technology · Jul 2023 – Present</div>
+              <div class="tag-row">
+                <span class="tag">Laravel</span>
+                <span class="tag">NestJS</span>
+                <span class="tag">React</span>
+                <span class="tag">Flutter</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Socket.IO</span>
+                <span class="tag">Tech Lead</span>
+              </div>
+            </div>
+            <div class="case-body">
+              <p data-i18n="c1_p1">A travel company needed a booking platform that worked the same way on the website and in
+                the mobile app, and could tell customers the moment something about their trip changed — a delay, a
+                cancellation, a rebooking — without them having to refresh or call anyone.</p>
+              <p data-i18n="c1_p2">I lead the five-person team building it: I set the technical direction, work directly
+                with the client to turn what they need into something the team can actually build, and I'm the one
+                accountable for it staying online. The backend uses a service-oriented architecture — Laravel for the API
+                gateway, NestJS for real-time event processing, PostgreSQL as the primary store — so any one component can
+                be changed or deployed independently. The mobile app is Flutter, sharing domain logic with the React web
+                client.</p>
+              <p class="result" data-i18n="c1_result"><strong>Result:</strong> a single platform serving both web and mobile
+                customers, with live updates and a release process the team ships against every week without drama.</p>
+              <div class="case-tech" data-i18n="c1_tech"><b>Built with:</b> Laravel, NestJS, React, Flutter, PostgreSQL —
+                real-time updates via Socket.IO</div>
+            </div>
+
+            <div class="case-media">
+              <svg class="frame diagram" viewBox="0 0 800 440" role="img" aria-labelledby="d1-title">
+                <title id="d1-title">Architecture diagram: React web and Flutter mobile clients call a Laravel API gateway, which talks to NestJS services for realtime chat, files and settlement, backed by PostgreSQL.</title>
+                <rect width="800" height="440" fill="var(--bg)" />
+                <text x="32" y="34" class="t-accent">TRAVEL BOOKING PLATFORM</text>
+                <text x="32" y="54" class="t-dim">service-oriented architecture · web + mobile · live booking state</text>
+
+                <!-- clients -->
+                <rect x="32" y="82" width="262" height="46" rx="7" class="box" />
+                <text x="163" y="110" text-anchor="middle" class="t-ink">React 18 · Web client</text>
+                <rect x="312" y="82" width="262" height="46" rx="7" class="box" />
+                <text x="443" y="110" text-anchor="middle" class="t-ink">Flutter · Mobile app</text>
+
+                <!-- wires clients -> gateway -->
+                <path d="M163 128 L163 172" class="wire" />
+                <path d="M443 128 L443 172" class="wire" />
+
+                <!-- gateway -->
+                <rect x="32" y="172" width="542" height="52" rx="7" class="box-accent" />
+                <text x="303" y="194" text-anchor="middle" class="t-ink">Laravel 12 · API gateway</text>
+                <text x="303" y="210" text-anchor="middle" class="t-dim">auth · roles · REST API · core booking logic</text>
+
+                <!-- wires gateway -> services -->
+                <path d="M117 224 L117 268" class="wire" />
+                <path d="M303 224 L303 268" class="wire" />
+                <path d="M489 224 L489 268" class="wire" />
+
+                <!-- services -->
+                <rect x="32" y="268" width="170" height="46" rx="7" class="box" />
+                <text x="117" y="296" text-anchor="middle" class="t-ink">NestJS · realtime</text>
+                <rect x="218" y="268" width="170" height="46" rx="7" class="box" />
+                <text x="303" y="296" text-anchor="middle" class="t-ink">NestJS · files</text>
+                <rect x="404" y="268" width="170" height="46" rx="7" class="box" />
+                <text x="489" y="296" text-anchor="middle" class="t-ink">NestJS · settlement</text>
+
+                <!-- wires services -> db -->
+                <path d="M117 314 L117 352" class="wire" />
+                <path d="M303 314 L303 352" class="wire" />
+                <path d="M489 314 L489 352" class="wire" />
+
+                <!-- database -->
+                <rect x="32" y="352" width="542" height="46" rx="7" class="box" />
+                <text x="303" y="380" text-anchor="middle" class="t-ink">PostgreSQL · primary store</text>
+
+                <!-- side legend -->
+                <text x="616" y="88" class="t-accent">CROSS-CUTTING</text>
+                <rect x="616" y="100" width="152" height="34" rx="6" class="box-soft" />
+                <text x="628" y="121" class="t-dim">Socket.IO · live updates</text>
+                <rect x="616" y="144" width="152" height="34" rx="6" class="box-soft" />
+                <text x="628" y="165" class="t-dim">Role-based access · 5 groups</text>
+                <rect x="616" y="188" width="152" height="34" rx="6" class="box-soft" />
+                <text x="628" y="209" class="t-dim">Optimistic locking</text>
+                <rect x="616" y="232" width="152" height="34" rx="6" class="box-soft" />
+                <text x="628" y="253" class="t-dim">Docker · GitHub Actions</text>
+                <rect x="616" y="276" width="152" height="34" rx="6" class="box-soft" />
+                <text x="628" y="297" class="t-dim">Radix UI · Tailwind</text>
+                <path d="M604 110 L604 300" class="wire-dash" />
+              </svg>
+              <div class="case-media-caption" data-i18n="c1_media_cap">Travel booking platform — web dashboard (left) and
+                Flutter mobile app (right), sharing real-time booking state via Socket.IO.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: Nhà Trọ Tốt Sài Gòn -->
+        <article class="case reveal">
+          <div class="case-rail"><span class="case-num" aria-hidden="true">02</span></div>
+          <div class="case-main">
+            <div class="case-head">
+              <h3 class="case-title" data-i18n="c2_title">Building a full-stack rental property marketplace for Ho Chi Minh
+                City — property search, appointments, and social login</h3>
+              <div class="case-role" data-i18n="c2_role"><b>Role:</b> Fullstack Developer · <a
+                  href="https://nhatrototsaigon.com" target="_blank" rel="noopener" class="inline-link">nhatrototsaigon.com</a> · 2024–2025</div>
+              <div class="tag-row">
+                <span class="tag">Laravel</span>
+                <span class="tag">PHP 8.4</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Cloudinary</span>
+                <span class="tag">Google OAuth</span>
+                <span class="tag">Bootstrap 5</span>
+                <span class="tag">SEO</span>
+              </div>
+            </div>
+            <div class="case-body">
+              <p data-i18n="c2_p1">People looking for rooms in Ho Chi Minh City rely on Facebook groups and phone calls — a
+                fragmented, slow experience. I built a dedicated property listing platform where landlords post rooms and
+                tenants search, filter by district, room type, and price, save favourites, and book viewing appointments
+                directly from the listing.</p>
+              <p data-i18n="c2_p2">The platform includes a full landlord dashboard to manage listings, an image pipeline via
+                Cloudinary (auto-resize, WebP conversion, lazy-load thumbnails), Google OAuth for frictionless sign-in,
+                appointment management, a saved-listings feature, and an SEO-optimised public listing page — built on
+                Laravel with a frontend optimised for Core Web Vitals. The platform also includes point-based wallets, SePay payment processing, and OpenAI-powered tag suggestions.</p>
+              <p class="result" data-i18n="c2_result"><strong>Result:</strong> a live production marketplace handling the
+                full landlord–tenant workflow — from post creation to appointment booking — with payment webhook validation, idempotency handling, and auditable balance adjustments.</p>
+              <div class="case-tech" data-i18n="c2_tech"><b>Built with:</b> Laravel 10, PHP 8.4, MySQL, Cloudinary, Google
+                OAuth (Socialite), Bootstrap 5</div>
+            </div>
+            <div class="case-media-grid">
+              <div class="case-media">
+                <img class="frame" src="assets/images/nts-homepage.png" width="1500" height="913" loading="lazy"
+                  decoding="async" alt="Nhà Trọ Tốt Sài Gòn — property listings homepage">
+                <div class="case-media-caption" data-i18n="c2_media_cap1">Homepage — property search by area and university.</div>
+              </div>
+              <div class="case-media">
+                <img class="frame" src="assets/images/nts-listings.png" width="1500" height="913" loading="lazy"
+                  decoding="async" alt="Nhà Trọ Tốt Sài Gòn — Top phòng xem nhiều with real room photos and prices">
+                <div class="case-media-caption" data-i18n="c2_media_cap2">"Top phòng xem nhiều" — real listing cards with
+                  actual room photos, monthly VND prices, and district labels.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: Boarding House Management -->
+        <article class="case reveal">
+          <div class="case-rail"><span class="case-num" aria-hidden="true">03</span></div>
+          <div class="case-main">
+            <div class="case-head">
+              <h3 class="case-title" data-i18n="c3_title">A point-based tenant management system with payment integration,
+                admin controls, and complete audit trails</h3>
+              <div class="case-role" data-i18n="c3_role"><b>Role:</b> Fullstack Developer · <a
+                  href="https://admin.nhatrototsaigon.com" target="_blank" rel="noopener" class="inline-link">admin.nhatrototsaigon.com</a> · 2024–2025</div>
+              <div class="tag-row">
+                <span class="tag">Laravel</span>
+                <span class="tag">SePay Payments</span>
+                <span class="tag">OpenAI</span>
+                <span class="tag">Telegram</span>
+                <span class="tag">Audit Trail</span>
+                <span class="tag">Admin Dashboard</span>
+              </div>
+            </div>
+            <div class="case-body">
+              <p data-i18n="c3_p1">Landlords managing multiple boarding houses needed a single tool to control who could
+                post listings, how long posts stayed promoted, and how payments moved. The system uses a point wallet —
+                landlords buy points, spend them to push listings to the top for 10, 15, 30, or 60 days, and admins can
+                audit every transaction.</p>
+              <p data-i18n="c3_p2">I built the full payment integration with SePay (webhook validation, idempotency
+                handling), a point ledger with six transaction types (top_up, deduction, refund, admin_add, admin_subtract),
+                an admin panel to adjust any user's balance with a mandatory audit trail, Telegram notifications for new
+                payments and admin actions, and an AI-assisted tag suggestion feature via OpenAI.</p>
+              <div class="pullquote" data-i18n="c3_quote">Every admin action — including manual point adjustments — is
+                logged with the admin ID, reason, and timestamp. Nothing happens without a record.</div>
+              <p class="result" data-i18n="c3_result"><strong>Result:</strong> a production-grade management system with
+                complete financial audit trails, automated payment reconciliation, and full user lifecycle management.</p>
+              <div class="case-tech" data-i18n="c3_tech"><b>Built with:</b> Laravel 10, PHP 8.4, MySQL, SePay, Cloudinary,
+                OpenAI API, Telegram Bot API, Google OAuth</div>
+            </div>
+            <div class="case-media-grid">
+              <div class="case-media">
+                <img class="frame" src="assets/images/bhm-admin-dashboard.png" width="1500" height="913" loading="lazy"
+                  decoding="async" alt="Admin dashboard — system overview with traffic chart and revenue metrics">
+                <div class="case-media-caption" data-i18n="c3_media_cap1">System dashboard — traffic chart, revenue
+                  analytics, period comparisons, and CSV export.</div>
+              </div>
+              <div class="case-media">
+                <img class="frame" src="assets/images/bhm-admin-listings.png" width="1500" height="913" loading="lazy"
+                  decoding="async" alt="Listing management — Tin đăng with publish toggle and đẩy top controls">
+                <div class="case-media-caption" data-i18n="c3_media_cap2">Listing management — publish toggle, đẩy top
+                  status, and point-balance display per listing.</div>
+              </div>
+              <div class="case-media">
+                <img class="frame" src="assets/images/bhm-admin-wallet.png" width="1500" height="913" loading="lazy"
+                  decoding="async" alt="Point wallet — balance 1,000 điểm with Admin cộng transaction log">
+                <div class="case-media-caption" data-i18n="c3_media_cap3">Point wallet — balance, total top-up, total spent,
+                  and full transaction history with type badges.</div>
+              </div>
+              <div class="case-media">
+                <img class="frame" src="assets/images/bhm-admin-users.png" width="1500" height="913" loading="lazy"
+                  decoding="async" alt="User management — plan, point balance, status and join date table">
+                <div class="case-media-caption" data-i18n="c3_media_cap4">User management — subscription plan, point
+                  balance, active status, join date, and admin actions.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 4: Tourism Reporting -->
+        <article class="case reveal">
+          <div class="case-rail"><span class="case-num" aria-hidden="true">04</span></div>
+          <div class="case-main">
+            <div class="case-head">
+              <h3 class="case-title" data-i18n="c4_title">Turning a manual, paper-heavy reporting process into something
+                that runs by itself</h3>
+              <div class="case-role" data-i18n="c4_role"><b>Role:</b> Fullstack Developer · Tourism Information Center ·
+                2021–2023</div>
+              <div class="tag-row">
+                <span class="tag">Laravel</span>
+                <span class="tag">Golang</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Google Vision API</span>
+                <span class="tag">Queue Workers</span>
+                <span class="tag">OCR</span>
+              </div>
+            </div>
+            <div class="case-body">
+              <p data-i18n="c4_p1">A tourism office needed to process large amounts of visitor and reporting data — the kind
+                of task that, done by hand, means staff retyping documents and reports slowing to a crawl as volume grows.
+              </p>
+              <p data-i18n="c4_p2">I built a Go processing and export solution for datasets above 100,000 records, reducing a job that exceeded a 60-second timeout to about 2–3 seconds. I also added asynchronous queues and Google Vision OCR for identity cards and passports, processing about 15–30 documents daily.</p>
+              <p class="result" data-i18n="c4_result"><strong>Result:</strong> reporting that used to compete for server
+                resources and staff time now runs automatically, with document data captured without manual re-entry.</p>
+              <div class="case-tech" data-i18n="c4_tech"><b>Built with:</b> Laravel, Golang, MySQL, Google Vision API (OCR),
+                Queue workers</div>
+            </div>
+            <div class="case-media">
+              <svg class="frame diagram" viewBox="0 0 800 400" role="img" aria-labelledby="d4-title">
+                <title id="d4-title">Pipeline diagram: report datasets and scanned ID documents enter a Laravel app, move through asynchronous queue workers and Google Vision OCR, and are exported by a Go service into report output.</title>
+                <rect width="800" height="400" fill="var(--bg)" />
+                <text x="32" y="34" class="t-accent">REPORTING PIPELINE</text>
+                <text x="32" y="54" class="t-dim">asynchronous processing · automated document capture</text>
+
+                <!-- inputs -->
+                <rect x="32" y="96" width="172" height="60" rx="7" class="box" />
+                <text x="118" y="120" text-anchor="middle" class="t-ink">Report datasets</text>
+                <text x="118" y="136" text-anchor="middle" class="t-dim">100,000+ records</text>
+
+                <rect x="32" y="188" width="172" height="60" rx="7" class="box" />
+                <text x="118" y="212" text-anchor="middle" class="t-ink">Scanned documents</text>
+                <text x="118" y="228" text-anchor="middle" class="t-dim">ID cards · passports</text>
+
+                <!-- wires in -->
+                <path d="M204 126 L242 126 L242 186" class="wire" />
+                <path d="M204 218 L242 218 L242 210" class="wire" />
+
+                <!-- laravel -->
+                <rect x="242" y="150" width="164" height="96" rx="7" class="box-accent" />
+                <text x="324" y="180" text-anchor="middle" class="t-ink">Laravel app</text>
+                <text x="324" y="198" text-anchor="middle" class="t-dim">admin · processing</text>
+                <text x="324" y="214" text-anchor="middle" class="t-dim">MySQL store</text>
+
+                <!-- wires out -->
+                <path d="M406 176 L442 176" class="wire" />
+                <path d="M406 220 L442 220" class="wire" />
+
+                <!-- workers -->
+                <rect x="442" y="150" width="152" height="52" rx="7" class="box" />
+                <text x="518" y="173" text-anchor="middle" class="t-ink">Queue workers</text>
+                <text x="518" y="189" text-anchor="middle" class="t-dim">async · retries</text>
+
+                <rect x="442" y="216" width="152" height="52" rx="7" class="box" />
+                <text x="518" y="239" text-anchor="middle" class="t-ink">Google Vision</text>
+                <text x="518" y="255" text-anchor="middle" class="t-dim">OCR extraction</text>
+
+                <!-- wires to output -->
+                <path d="M594 176 L630 176 L630 190" class="wire" />
+                <path d="M594 242 L630 242 L630 228" class="wire" />
+
+                <rect x="630" y="150" width="138" height="118" rx="7" class="box" />
+                <text x="699" y="176" text-anchor="middle" class="t-ink">Go export</text>
+                <text x="699" y="192" text-anchor="middle" class="t-dim">service</text>
+                <line x1="652" y1="208" x2="746" y2="208" stroke="var(--line)" />
+                <text x="699" y="228" text-anchor="middle" class="t-ink">Report output</text>
+                <text x="699" y="244" text-anchor="middle" class="t-dim">CSV · Excel</text>
+
+                <!-- bottom notes -->
+                <line x1="32" y1="304" x2="768" y2="304" stroke="var(--line)" />
+                <text x="32" y="330" class="t-ink">Job that exceeded a 60s timeout</text>
+                <text x="330" y="330" class="t-accent">→ 2–3s</text>
+                <text x="32" y="352" class="t-dim">~15–30 documents processed per day · no manual re-entry</text>
+                <text x="616" y="330" class="t-dim">automatic</text>
+                <text x="616" y="352" class="t-dim">export</text>
+              </svg>
+              <div class="case-media-caption" data-i18n="c4_media_cap">Visitor analytics dashboard with automated Golang
+                export service and queue-based OCR pipeline for scanned documents.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 5: TNK Logistics -->
+        <article class="case reveal">
+          <div class="case-rail"><span class="case-num" aria-hidden="true">05</span></div>
+          <div class="case-main">
+            <div class="case-head">
+              <h3 class="case-title" data-i18n="c5_title">Cutting load times by over a third for a logistics platform 100+
+                companies rely on daily</h3>
+              <div class="case-role" data-i18n="c5_role"><b>Role:</b> Fullstack Developer · TNK Solution &amp; Technology ·
+                2022 – 2023</div>
+              <div class="tag-row">
+                <span class="tag">Laravel</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Query Optimisation</span>
+                <span class="tag">Performance</span>
+              </div>
+            </div>
+            <div class="case-body">
+              <p data-i18n="c5_p1">Over 100 transportation companies used this logistics platform every day to manage their
+                operations — and as their data grew, the platform had started to slow down in exactly the moments it needed
+                to be fastest.</p>
+              <p data-i18n="c5_p2">I optimized SQL queries for vehicle journey retrieval, reducing processing time from about 20 seconds to 4.62 seconds (76.9%). I also maintained and enhanced Laravel 5.6 and Node.js applications used by more than 100 transportation companies and over 1,000 users.</p>
+              <div class="pullquote" data-i18n="c5_quote">Vehicle journey processing fell from about 20 seconds to 4.62 seconds (76.9%).</div>
+              <div class="case-tech" data-i18n="c5_tech"><b>Built with:</b> Laravel, Node.js, MySQL — query optimisation,
+                indexing, N+1 resolution</div>
+            </div>
+            <div class="case-media">
+              <svg class="frame diagram" viewBox="0 0 800 360" role="img" aria-labelledby="d5-title">
+                <title id="d5-title">Bar chart comparing vehicle journey retrieval time before and after: about 20 seconds reduced to 4.62 seconds, a 76.9 percent improvement.</title>
+                <rect width="800" height="360" fill="var(--bg)" />
+                <text x="32" y="34" class="t-accent">JOURNEY DATA RETRIEVAL</text>
+                <text x="32" y="54" class="t-dim">SQL query optimisation · indexing · N+1 resolution</text>
+
+                <!-- axis gridlines -->
+                <line x1="120" y1="96" x2="120" y2="268" stroke="var(--line-2)" />
+                <line x1="120" y1="268" x2="740" y2="268" stroke="var(--line-2)" />
+                <line x1="275" y1="96" x2="275" y2="268" class="gridline" />
+                <line x1="430" y1="96" x2="430" y2="268" class="gridline" />
+                <line x1="585" y1="96" x2="585" y2="268" class="gridline" />
+                <line x1="740" y1="96" x2="740" y2="268" class="gridline" />
+                <text x="120" y="288" text-anchor="middle" class="t-dim">0s</text>
+                <text x="275" y="288" text-anchor="middle" class="t-dim">5s</text>
+                <text x="430" y="288" text-anchor="middle" class="t-dim">10s</text>
+                <text x="585" y="288" text-anchor="middle" class="t-dim">15s</text>
+                <text x="740" y="288" text-anchor="middle" class="t-dim">20s</text>
+
+                <!-- before -->
+                <text x="120" y="130" class="t-dim">BEFORE</text>
+                <text x="740" y="130" text-anchor="end" class="t-ink">20.0s</text>
+                <rect x="120" y="140" width="620" height="30" rx="3" class="bar-base" />
+
+                <!-- after -->
+                <text x="120" y="204" class="t-dim">AFTER</text>
+                <text x="263" y="204" class="t-ink">4.62s</text>
+                <rect x="120" y="214" width="143" height="30" rx="3" class="bar-accent" />
+
+                <!-- delta -->
+                <line x1="32" y1="316" x2="768" y2="316" stroke="var(--line)" />
+                <text x="32" y="340" class="t-ink">−76.9% processing time</text>
+                <text x="672" y="340" text-anchor="end" class="t-dim">100+ companies · 1,000+ users</text>
+              </svg>
+              <div class="case-media-caption" data-i18n="c5_media_cap">Journey data retrieval optimization: about 20 seconds down to 4.62 seconds.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 6: Petbuddy -->
+        <article class="case reveal">
+          <div class="case-rail"><span class="case-num" aria-hidden="true">06</span></div>
+          <div class="case-main">
+            <div class="case-head">
+              <h3 class="case-title" data-i18n="pet_title">Petbuddy — mobile pet care app with customer-specific live camera access</h3>
+              <div class="case-role" data-i18n="pet_role"><b>Role:</b> Mobile &amp; Fullstack Developer / Team Lead · Dec 2023–Feb 2024</div>
+              <div class="tag-row">
+                <span class="tag">React Native</span>
+                <span class="tag">Django</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Access Control</span>
+              </div>
+            </div>
+            <div class="case-body">
+              <p data-i18n="pet_desc">Led one developer and contributed to a React Native app for Android and iOS, helping resort customers monitor pets during care or boarding. Integrated the app with a Django and MongoDB management system.</p>
+              <p class="result" data-i18n="pet_result"><strong>Result:</strong> implemented resource-level camera permissions tied to each pet's service or boarding status, and supported releases to Google Play and the Apple App Store.</p>
+              <div class="case-tech" data-i18n="pet_tech"><b>Built with:</b> React Native, Django, MongoDB</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================= CAPABILITIES ========================= -->
+    <section id="capabilities" aria-labelledby="cap-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="eyebrow" id="cap-title" data-i18n="cap_eyebrow">What I Do</div>
+          <span class="sec-index" aria-hidden="true">02</span>
+        </div>
+        <p class="lede col reveal" data-i18n="cap_lede">Not a list of frameworks — the actual work a client or employer is hiring
+          for.</p>
+        <div class="cap-grid">
+          <div class="cap-item reveal">
+            <span class="cap-num" aria-hidden="true">01</span>
+            <div class="cap-title" data-i18n="cap1_t">Leading delivery, not just writing code</div>
+            <div class="cap-desc" data-i18n="cap1_d">Running a small team day to day — setting direction, unblocking
+              people, and staying the one point of accountability for whether the thing actually ships.</div>
+          </div>
+          <div class="cap-item reveal" style="--d:60ms">
+            <span class="cap-num" aria-hidden="true">02</span>
+            <div class="cap-title" data-i18n="cap2_t">Systems built to last, not just to launch</div>
+            <div class="cap-desc" data-i18n="cap2_d">Structuring software so it can be changed, extended, or handed to
+              someone else later without a rebuild — decisions that pay off long after launch day.</div>
+          </div>
+          <div class="cap-item reveal" style="--d:120ms">
+            <span class="cap-num" aria-hidden="true">03</span>
+            <div class="cap-title" data-i18n="cap3_t">Web and mobile, one consistent product</div>
+            <div class="cap-desc" data-i18n="cap3_d">Building the website and the app as one product with one experience,
+              instead of two teams quietly drifting apart.</div>
+          </div>
+          <div class="cap-item reveal" style="--d:180ms">
+            <span class="cap-num" aria-hidden="true">04</span>
+            <div class="cap-title" data-i18n="cap4_t">Making slow things fast</div>
+            <div class="cap-desc" data-i18n="cap4_d">Finding the specific reason a system has gotten sluggish under real
+              load, and fixing that — not guessing, not rewriting everything from scratch.</div>
+          </div>
+          <div class="cap-item reveal" style="--d:240ms">
+            <span class="cap-num" aria-hidden="true">05</span>
+            <div class="cap-title" data-i18n="cap5_t">Talking to clients directly</div>
+            <div class="cap-desc" data-i18n="cap5_d">Sitting in the requirements conversation myself, so what gets built
+              matches what was actually needed — not a spec that got lost in translation.</div>
+          </div>
+          <div class="cap-item reveal" style="--d:300ms">
+            <span class="cap-num" aria-hidden="true">06</span>
+            <div class="cap-title" data-i18n="cap6_t">Automating the manual and repetitive</div>
+            <div class="cap-desc" data-i18n="cap6_d">Turning processes that used to run on staff time and attention — data
+              entry, document processing, payment reconciliation — into something the system does on its own.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= STACK ============================= -->
+    <section id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="eyebrow" id="stack-title" data-i18n="stack_eyebrow">Technical Stack</div>
+          <span class="sec-index" aria-hidden="true">03</span>
+        </div>
+        <p class="lede col reveal" data-i18n="stack_lede">Tools I reach for when the work needs to get done — and understand well
+          enough to know when to reach for something else.</p>
+        <div class="stack-grid">
+          <div class="stack-group reveal">
+            <div class="stack-group-title" data-i18n="sg1">Backend</div>
+            <div class="stack-list">PHP · Laravel 10/12<br>Node.js · NestJS · Go<br>Python · Django<br>REST APIs · async processing</div>
+          </div>
+          <div class="stack-group reveal" style="--d:60ms">
+            <div class="stack-group-title" data-i18n="sg2">Frontend</div>
+            <div class="stack-list">React · Vue · TypeScript<br>Flutter · React Native<br>Tailwind · shadcn/ui<br>JavaScript · jQuery</div>
+          </div>
+          <div class="stack-group reveal" style="--d:120ms">
+            <div class="stack-group-title" data-i18n="sg3">Data &amp; Infra</div>
+            <div class="stack-list">PostgreSQL · MySQL · MongoDB<br>SQL Server · MariaDB<br>Docker · GitHub Actions<br>Linux · Ubuntu</div>
+          </div>
+          <div class="stack-group reveal" style="--d:180ms">
+            <div class="stack-group-title" data-i18n="sg4">Integrations</div>
+            <div class="stack-list">Google Vision · OpenAI API<br>Google OAuth · SePay<br>Telegram Bot · real-time<br>AI tools: Cursor, Claude, Gemini</div>
+          </div>
+          <div class="stack-group reveal" style="--d:240ms">
+            <div class="stack-group-title" data-i18n="sg5">Architecture</div>
+            <div class="stack-list">Service-oriented design<br>Repository pattern<br>Event-driven systems<br>Query optimisation</div>
+          </div>
+          <div class="stack-group reveal" style="--d:300ms">
+            <div class="stack-group-title" data-i18n="sg6">Process</div>
+            <div class="stack-list">Technical leadership<br>Client requirements<br>AI-assisted planning/testing<br>Security investigation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== BACKGROUND =========================== -->
+    <section id="background" aria-labelledby="bg-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="eyebrow" id="bg-title" data-i18n="bg_eyebrow">Background</div>
+          <span class="sec-index" aria-hidden="true">04</span>
+        </div>
+        <div class="bg-list">
+          <div class="bg-row reveal">
+            <div class="bg-left">
+              <b data-i18n="bg0_t">Fullstack Engineer &amp; Tech Lead</b>
+              <div class="bg-sub">KM Digital Technology</div>
+            </div>
+            <div class="bg-date">Jul 2023 – Present</div>
+          </div>
+          <div class="bg-row reveal" style="--d:60ms">
+            <div class="bg-left">
+              <b data-i18n="bg0b_t">Fullstack Developer</b>
+              <div class="bg-sub">Tourism Information Center</div>
+            </div>
+            <div class="bg-date">2021–2023</div>
+          </div>
+          <div class="bg-row reveal" style="--d:120ms">
+            <div class="bg-left">
+              <b data-i18n="bg0c_t">Fullstack Developer</b>
+              <div class="bg-sub">TNK Solution &amp; Technology</div>
+            </div>
+            <div class="bg-date">2022–2023</div>
+          </div>
+          <div class="bg-row reveal" style="--d:180ms">
+            <div class="bg-left">
+              <b data-i18n="bg1_t">B.Eng. Software Engineering</b>
+              <div class="bg-sub">Gia Dinh University</div>
+            </div>
+            <div class="bg-date">2019 — 2023</div>
+          </div>
+          <div class="bg-row reveal" style="--d:240ms">
+            <div class="bg-left">
+              <b data-i18n="bg2_t">Consolation Prize, University Scientific Research</b>
+              <div class="bg-sub">Gia Dinh University</div>
+            </div>
+            <div class="bg-date">2022</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================= CONTACT ============================= -->
+  <footer id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <div class="eyebrow" data-i18n="work_eyebrow">Selected Work</div>
-      <p class="lede col" data-i18n="work_lede">Selected work across travel operations, property management, tourism reporting, logistics, and mobile pet care.</p>
-
-      <!-- PROJECT 1: KM Digital Travel Booking -->
-      <div class="case reveal">
-        <div class="case-head">
-          <h3 class="case-title" data-i18n="c1_title">Leading the build of a travel booking platform, from blank page to
-            a five-person team shipping every week</h3>
-          <div class="case-role" data-i18n="c1_role"><b>Role:</b> Fullstack Engineer &amp; Tech Lead · KM Digital
-            Technology · Jul 2023 – Present</div>
-        </div>
-        <div class="case-body">
-          <p data-i18n="c1_p1">A travel company needed a booking platform that worked the same way on the website and in
-            the mobile app, and could tell customers the moment something about their trip changed — a delay, a
-            cancellation, a rebooking — without them having to refresh or call anyone.</p>
-          <p data-i18n="c1_p2">I lead the five-person team building it: I set the technical direction, work directly
-            with the client to turn what they need into something the team can actually build, and I'm the one
-            accountable for it staying online. The backend uses a service-oriented architecture — Laravel for the API
-            gateway, NestJS for real-time event processing, PostgreSQL as the primary store — so any one component can
-            be changed or deployed independently. The mobile app is Flutter, sharing domain logic with the React web
-            client.</p>
-          <p class="result" data-i18n="c1_result"><strong>Result:</strong> a single platform serving both web and mobile
-            customers, with live updates and a release process the team ships against every week without drama.</p>
-        </div>
-        <div class="case-tech" data-i18n="c1_tech"><b>Built with:</b> Laravel, NestJS, React, Flutter, PostgreSQL —
-          real-time updates via Socket.IO</div>
-        <div class="tag-row">
-          <span class="tag">Laravel</span>
-          <span class="tag">NestJS</span>
-          <span class="tag">React</span>
-          <span class="tag">Flutter</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">Socket.IO</span>
-          <span class="tag">Tech Lead</span>
-        </div>
-        <div class="case-media">
-          <svg class="frame" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
-            <rect width="800" height="420" fill="#EFEAE0" />
-            <rect x="40" y="40" width="430" height="300" rx="6" fill="#F6F3EC" stroke="#DFD9C9" stroke-width="1.5" />
-            <circle cx="62" cy="62" r="4" fill="#DFD9C9" />
-            <circle cx="76" cy="62" r="4" fill="#DFD9C9" />
-            <circle cx="90" cy="62" r="4" fill="#DFD9C9" />
-            <line x1="40" y1="80" x2="470" y2="80" stroke="#DFD9C9" stroke-width="1.5" />
-            <rect x="60" y="100" width="200" height="14" rx="2" fill="#2F5D50" opacity="0.55" />
-            <rect x="60" y="130" width="330" height="8" rx="2" fill="#B7B29F" />
-            <rect x="60" y="148" width="290" height="8" rx="2" fill="#B7B29F" />
-            <rect x="60" y="180" width="130" height="90" rx="4" fill="#fff" stroke="#DFD9C9" />
-            <rect x="205" y="180" width="130" height="90" rx="4" fill="#fff" stroke="#DFD9C9" />
-            <rect x="60" y="285" width="275" height="34" rx="4" fill="#B9902E" opacity="0.85" />
-            <rect x="530" y="30" width="180" height="360" rx="18" fill="#F6F3EC" stroke="#DFD9C9" stroke-width="1.5" />
-            <rect x="548" y="60" width="144" height="18" rx="3" fill="#2F5D50" opacity="0.55" />
-            <rect x="548" y="92" width="144" height="70" rx="6" fill="#fff" stroke="#DFD9C9" />
-            <rect x="548" y="172" width="144" height="70" rx="6" fill="#fff" stroke="#DFD9C9" />
-            <rect x="548" y="252" width="144" height="34" rx="6" fill="#B9902E" opacity="0.85" />
-            <circle cx="680" cy="55" r="5" fill="#2F5D50" opacity="0.8" />
-          </svg>
-          <div class="case-media-caption" data-i18n="c1_media_cap">Travel booking platform — web dashboard (left) and
-            Flutter mobile app (right), sharing real-time booking state via Socket.IO.</div>
-        </div>
-      </div>
-
-      <!-- PROJECT 2: Nhà Trọ Tốt Sài Gòn -->
-      <div class="case reveal">
-        <div class="case-head">
-          <h3 class="case-title" data-i18n="c2_title">Building a full-stack rental property marketplace for Ho Chi Minh
-            City — property search, appointments, and social login</h3>
-          <div class="case-role" data-i18n="c2_role"><b>Role:</b> Fullstack Developer · <a
-              href="https://nhatrototsaigon.com" target="_blank" rel="noopener"
-              style="color:var(--teal);text-decoration:none;">nhatrototsaigon.com</a> · 2024–2025</div>
-        </div>
-        <div class="case-body">
-          <p data-i18n="c2_p1">People looking for rooms in Ho Chi Minh City rely on Facebook groups and phone calls — a
-            fragmented, slow experience. I built a dedicated property listing platform where landlords post rooms and
-            tenants search, filter by district, room type, and price, save favourites, and book viewing appointments
-            directly from the listing.</p>
-          <p data-i18n="c2_p2">The platform includes a full landlord dashboard to manage listings, an image pipeline via
-            Cloudinary (auto-resize, WebP conversion, lazy-load thumbnails), Google OAuth for frictionless sign-in,
-            appointment management, a saved-listings feature, and an SEO-optimised public listing page — built on
-            Laravel with a frontend optimised for Core Web Vitals. The platform also includes point-based wallets, SePay payment processing, and OpenAI-powered tag suggestions.</p>
-          <p class="result" data-i18n="c2_result"><strong>Result:</strong> a live production marketplace handling the
-            full landlord–tenant workflow — from post creation to appointment booking — with payment webhook validation, idempotency handling, and auditable balance adjustments.
-          </p>
-        </div>
-        <div class="case-tech" data-i18n="c2_tech"><b>Built with:</b> Laravel 10, PHP 8.4, MySQL, Cloudinary, Google
-          OAuth (Socialite), Bootstrap 5</div>
-        <div class="tag-row">
-          <span class="tag">Laravel</span>
-          <span class="tag">PHP 8.4</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">Cloudinary</span>
-          <span class="tag">Google OAuth</span>
-          <span class="tag">Bootstrap 5</span>
-          <span class="tag">SEO</span>
-        </div>
-        <div class="case-media-grid">
-          <div class="case-media">
-            <img class="frame" src="assets/images/nts-homepage.png"
-              alt="Nhà Trọ Tốt Sài Gòn — property listings homepage">
-            <div class="case-media-caption" data-i18n="c2_media_cap1">Homepage — property search by area and university.</div>
-          </div>
-          <div class="case-media">
-            <img class="frame" src="assets/images/nts-listings.png"
-              alt="Nhà Trọ Tốt Sài Gòn — Top phòng xem nhiều with real room photos and prices">
-            <div class="case-media-caption" data-i18n="c2_media_cap2">"Top phòng xem nhiều" — real listing cards with
-              actual room photos, monthly VND prices, and district labels.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 3: Boarding House Management -->
-      <div class="case reveal">
-        <div class="case-head">
-          <h3 class="case-title" data-i18n="c3_title">A point-based tenant management system with payment integration,
-            admin controls, and complete audit trails</h3>
-          <div class="case-role" data-i18n="c3_role"><b>Role:</b> Fullstack Developer · <a
-              href="https://admin.nhatrototsaigon.com" target="_blank" rel="noopener"
-              style="color:var(--teal);text-decoration:none;">admin.nhatrototsaigon.com</a> · 2024–2025</div>
-        </div>
-        <div class="case-body">
-          <p data-i18n="c3_p1">Landlords managing multiple boarding houses needed a single tool to control who could
-            post listings, how long posts stayed promoted, and how payments moved. The system uses a point wallet —
-            landlords buy points, spend them to push listings to the top for 10, 15, 30, or 60 days, and admins can
-            audit every transaction.</p>
-          <p data-i18n="c3_p2">I built the full payment integration with SePay (webhook validation, idempotency
-            handling), a point ledger with six transaction types (top_up, deduction, refund, admin_add, admin_subtract),
-            an admin panel to adjust any user's balance with a mandatory audit trail, Telegram notifications for new
-            payments and admin actions, and an AI-assisted tag suggestion feature via OpenAI.</p>
-          <div class="pullquote" data-i18n="c3_quote">Every admin action — including manual point adjustments — is
-            logged with the admin ID, reason, and timestamp. Nothing happens without a record.</div>
-          <p class="result" data-i18n="c3_result"><strong>Result:</strong> a production-grade management system with
-            complete financial audit trails, automated payment reconciliation, and full user lifecycle management.</p>
-        </div>
-        <div class="case-tech" data-i18n="c3_tech"><b>Built with:</b> Laravel 10, PHP 8.4, MySQL, SePay, Cloudinary,
-          OpenAI API, Telegram Bot API, Google OAuth</div>
-        <div class="tag-row">
-          <span class="tag">Laravel</span>
-          <span class="tag">SePay Payments</span>
-          <span class="tag">OpenAI</span>
-          <span class="tag">Telegram</span>
-          <span class="tag">Audit Trail</span>
-          <span class="tag">Admin Dashboard</span>
-        </div>
-        <div class="case-media-grid case-media-grid--4">
-          <div class="case-media">
-            <img class="frame" src="assets/images/bhm-admin-dashboard.png"
-              alt="Admin dashboard — system overview with traffic chart and revenue metrics">
-            <div class="case-media-caption" data-i18n="c3_media_cap1">System dashboard — traffic chart, revenue
-              analytics, period comparisons, and CSV export.</div>
-          </div>
-          <div class="case-media">
-            <img class="frame" src="assets/images/bhm-admin-listings.png"
-              alt="Listing management — Tin đăng with publish toggle and đẩy top controls">
-            <div class="case-media-caption" data-i18n="c3_media_cap2">Listing management — publish toggle, đẩy top
-              status, and point-balance display per listing.</div>
-          </div>
-          <div class="case-media">
-            <img class="frame" src="assets/images/bhm-admin-wallet.png"
-              alt="Point wallet — balance 1,000 điểm with Admin cộng transaction log">
-            <div class="case-media-caption" data-i18n="c3_media_cap3">Point wallet — balance, total top-up, total spent,
-              and full transaction history with type badges.</div>
-          </div>
-          <div class="case-media">
-            <img class="frame" src="assets/images/bhm-admin-users.png"
-              alt="User management — plan, point balance, status and join date table">
-            <div class="case-media-caption" data-i18n="c3_media_cap4">User management — subscription plan, point
-              balance, active status, join date, and admin actions.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 4: Tourism Reporting -->
-      <div class="case reveal">
-        <div class="case-head">
-          <h3 class="case-title" data-i18n="c4_title">Turning a manual, paper-heavy reporting process into something
-            that runs by itself</h3>
-          <div class="case-role" data-i18n="c4_role"><b>Role:</b> Fullstack Developer · Tourism Information Center ·
-            2021–2023</div>
-        </div>
-        <div class="case-body">
-          <p data-i18n="c4_p1">A tourism office needed to process large amounts of visitor and reporting data — the kind
-            of task that, done by hand, means staff retyping documents and reports slowing to a crawl as volume grows.
-          </p>
-          <p data-i18n="c4_p2">I built a Go processing and export solution for datasets above 100,000 records, reducing a job that exceeded a 60-second timeout to about 2–3 seconds. I also added asynchronous queues and Google Vision OCR for identity cards and passports, processing about 15–30 documents daily.</p>
-          <p class="result" data-i18n="c4_result"><strong>Result:</strong> reporting that used to compete for server
-            resources and staff time now runs automatically, with document data captured without manual re-entry.</p>
-        </div>
-        <div class="case-tech" data-i18n="c4_tech"><b>Built with:</b> Laravel, Golang, MySQL, Google Vision API (OCR),
-          Queue workers</div>
-        <div class="tag-row">
-          <span class="tag">Laravel</span>
-          <span class="tag">Golang</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">Google Vision API</span>
-          <span class="tag">Queue Workers</span>
-          <span class="tag">OCR</span>
-        </div>
-        <div class="case-media">
-          <svg class="frame" viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
-            <rect width="800" height="380" fill="#EFEAE0" />
-            <rect x="40" y="30" width="720" height="320" rx="6" fill="#F6F3EC" stroke="#DFD9C9" stroke-width="1.5" />
-            <circle cx="64" cy="52" r="4" fill="#DFD9C9" />
-            <circle cx="78" cy="52" r="4" fill="#DFD9C9" />
-            <circle cx="92" cy="52" r="4" fill="#DFD9C9" />
-            <line x1="40" y1="70" x2="760" y2="70" stroke="#DFD9C9" stroke-width="1.5" />
-            <rect x="64" y="92" width="180" height="14" rx="2" fill="#2F5D50" opacity="0.55" />
-            <rect x="64" y="140" width="30" height="130" fill="#2F5D50" opacity="0.35" />
-            <rect x="104" y="180" width="30" height="90" fill="#2F5D50" opacity="0.5" />
-            <rect x="144" y="120" width="30" height="150" fill="#2F5D50" opacity="0.65" />
-            <rect x="184" y="160" width="30" height="110" fill="#2F5D50" opacity="0.5" />
-            <rect x="224" y="100" width="30" height="170" fill="#B9902E" opacity="0.85" />
-            <rect x="300" y="100" width="436" height="170" rx="4" fill="#fff" stroke="#DFD9C9" />
-            <rect x="300" y="100" width="436" height="28" rx="4" fill="#2F5D50" opacity="0.1" />
-            <rect x="316" y="110" width="80" height="8" rx="2" fill="#2F5D50" opacity="0.5" />
-            <rect x="316" y="140" width="180" height="8" rx="2" fill="#B7B29F" />
-            <rect x="316" y="160" width="150" height="8" rx="2" fill="#B7B29F" />
-            <rect x="316" y="180" width="200" height="8" rx="2" fill="#B7B29F" />
-            <rect x="316" y="200" width="120" height="8" rx="2" fill="#B7B29F" />
-            <rect x="600" y="92" width="136" height="30" rx="4" fill="#B9902E" opacity="0.8" />
-          </svg>
-          <div class="case-media-caption" data-i18n="c4_media_cap">Visitor analytics dashboard with automated Golang
-            export service and queue-based OCR pipeline for scanned documents.</div>
-        </div>
-      </div>
-
-      <!-- PROJECT 5: TNK Logistics -->
-      <div class="case reveal">
-        <div class="case-head">
-          <h3 class="case-title" data-i18n="c5_title">Cutting load times by over a third for a logistics platform 100+
-            companies rely on daily</h3>
-          <div class="case-role" data-i18n="c5_role"><b>Role:</b> Fullstack Developer · TNK Solution &amp; Technology ·
-            2022 – 2023</div>
-        </div>
-        <div class="case-body">
-          <p data-i18n="c5_p1">Over 100 transportation companies used this logistics platform every day to manage their
-            operations — and as their data grew, the platform had started to slow down in exactly the moments it needed
-            to be fastest.</p>
-          <p data-i18n="c5_p2">I optimized SQL queries for vehicle journey retrieval, reducing processing time from about 20 seconds to 4.62 seconds (76.9%). I also maintained and enhanced Laravel 5.6 and Node.js applications used by more than 100 transportation companies and over 1,000 users.</p>
-          <div class="pullquote" data-i18n="c5_quote">Vehicle journey processing fell from about 20 seconds to 4.62 seconds (76.9%).</div>
-        </div>
-        <div class="case-tech" data-i18n="c5_tech"><b>Built with:</b> Laravel, Node.js, MySQL — query optimisation,
-          indexing, N+1 resolution</div>
-        <div class="tag-row">
-          <span class="tag">Laravel</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">Query Optimisation</span>
-          <span class="tag">Performance</span>
-        </div>
-        <div class="case-media">
-          <svg class="frame" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg">
-            <rect width="800" height="360" fill="#EFEAE0" />
-            <rect x="40" y="30" width="720" height="300" rx="6" fill="#F6F3EC" stroke="#DFD9C9" stroke-width="1.5" />
-            <circle cx="64" cy="52" r="4" fill="#DFD9C9" />
-            <circle cx="78" cy="52" r="4" fill="#DFD9C9" />
-            <circle cx="92" cy="52" r="4" fill="#DFD9C9" />
-            <line x1="40" y1="70" x2="760" y2="70" stroke="#DFD9C9" stroke-width="1.5" />
-            <rect x="64" y="90" width="220" height="14" rx="2" fill="#2F5D50" opacity="0.55" />
-            <text x="70" y="135" font-family="sans-serif" font-size="11" fill="#8C8D7F">Before</text>
-            <rect x="70" y="140" width="280" height="16" rx="3" fill="#DFD9C9" />
-            <text x="360" y="152" font-family="sans-serif" font-size="11" fill="#8C8D7F"> 20s</text>
-            <text x="70" y="175" font-family="sans-serif" font-size="11" fill="#8C8D7F">After</text>
-            <rect x="70" y="180" width="182" height="16" rx="3" fill="#2F5D50" opacity="0.7" />
-            <text x="262" y="192" font-family="sans-serif" font-size="11" fill="#2F5D50">4.62s −76.9%</text>
-            <rect x="64" y="220" width="672" height="26" rx="2" fill="#2F5D50" opacity="0.12" />
-            <rect x="80" y="228" width="90" height="8" rx="2" fill="#2F5D50" opacity="0.6" />
-            <rect x="220" y="228" width="90" height="8" rx="2" fill="#2F5D50" opacity="0.6" />
-            <rect x="360" y="228" width="90" height="8" rx="2" fill="#2F5D50" opacity="0.6" />
-            <rect x="80" y="262" width="70" height="7" rx="2" fill="#B7B29F" />
-            <rect x="220" y="262" width="70" height="7" rx="2" fill="#B7B29F" />
-            <rect x="360" y="262" width="70" height="7" rx="2" fill="#B7B29F" />
-            <rect x="500" y="262" width="60" height="7" rx="2" fill="#B9902E" opacity="0.85" />
-            <line x1="64" y1="280" x2="736" y2="280" stroke="#EFEAE0" />
-            <rect x="80" y="292" width="70" height="7" rx="2" fill="#B7B29F" />
-            <rect x="220" y="292" width="70" height="7" rx="2" fill="#B7B29F" />
-            <rect x="360" y="292" width="70" height="7" rx="2" fill="#B7B29F" />
-            <rect x="500" y="292" width="60" height="7" rx="2" fill="#B9902E" opacity="0.85" />
-            <rect x="600" y="90" width="136" height="30" rx="4" fill="#2F5D50" opacity="0.85" />
-          </svg>
-          <div class="case-media-caption" data-i18n="c5_media_cap">Journey data retrieval optimization: about 20 seconds down to 4.62 seconds.</div>
-        </div>
-      </div>
-
-      <div class="case reveal">
-        <div class="case-head">
-          <h3 class="case-title" data-i18n="pet_title">Petbuddy — mobile pet care app with customer-specific live camera access</h3>
-          <div class="case-role" data-i18n="pet_role"><b>Role:</b> Mobile &amp; Fullstack Developer / Team Lead · Dec 2023–Feb 2024</div>
-        </div>
-        <div class="case-body">
-          <p data-i18n="pet_desc">Led one developer and contributed to a React Native app for Android and iOS, helping resort customers monitor pets during care or boarding. Integrated the app with a Django and MongoDB management system.</p>
-          <p class="result" data-i18n="pet_result"><strong>Result:</strong> implemented resource-level camera permissions tied to each pet's service or boarding status, and supported releases to Google Play and the Apple App Store.</p>
-        </div>
-        <div class="case-tech" data-i18n="pet_tech"><b>Built with:</b> React Native, Django, MongoDB</div>
-        <div class="tag-row"><span class="tag">React Native</span><span class="tag">Django</span><span class="tag">MongoDB</span><span class="tag">Access Control</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="capabilities">
-    <div class="wrap">
-      <div class="eyebrow" data-i18n="cap_eyebrow">What I Do</div>
-      <p class="lede col" data-i18n="cap_lede">Not a list of frameworks — the actual work a client or employer is hiring
-        for.</p>
-      <div class="cap-grid">
-        <div class="cap-item reveal">
-          <div class="cap-title" data-i18n="cap1_t">Leading delivery, not just writing code</div>
-          <div class="cap-desc" data-i18n="cap1_d">Running a small team day to day — setting direction, unblocking
-            people, and staying the one point of accountability for whether the thing actually ships.</div>
-        </div>
-        <div class="cap-item reveal">
-          <div class="cap-title" data-i18n="cap2_t">Systems built to last, not just to launch</div>
-          <div class="cap-desc" data-i18n="cap2_d">Structuring software so it can be changed, extended, or handed to
-            someone else later without a rebuild — decisions that pay off long after launch day.</div>
-        </div>
-        <div class="cap-item reveal">
-          <div class="cap-title" data-i18n="cap3_t">Web and mobile, one consistent product</div>
-          <div class="cap-desc" data-i18n="cap3_d">Building the website and the app as one product with one experience,
-            instead of two teams quietly drifting apart.</div>
-        </div>
-        <div class="cap-item reveal">
-          <div class="cap-title" data-i18n="cap4_t">Making slow things fast</div>
-          <div class="cap-desc" data-i18n="cap4_d">Finding the specific reason a system has gotten sluggish under real
-            load, and fixing that — not guessing, not rewriting everything from scratch.</div>
-        </div>
-        <div class="cap-item reveal">
-          <div class="cap-title" data-i18n="cap5_t">Talking to clients directly</div>
-          <div class="cap-desc" data-i18n="cap5_d">Sitting in the requirements conversation myself, so what gets built
-            matches what was actually needed — not a spec that got lost in translation.</div>
-        </div>
-        <div class="cap-item reveal">
-          <div class="cap-title" data-i18n="cap6_t">Automating the manual and repetitive</div>
-          <div class="cap-desc" data-i18n="cap6_d">Turning processes that used to run on staff time and attention — data
-            entry, document processing, payment reconciliation — into something the system does on its own.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="stack">
-    <div class="wrap">
-      <div class="eyebrow" data-i18n="stack_eyebrow">Technical Stack</div>
-      <p class="lede col" data-i18n="stack_lede">Tools I reach for when the work needs to get done — and understand well
-        enough to know when to reach for something else.</p>
-      <div class="stack-grid">
-        <div class="stack-group reveal">
-          <div class="stack-group-title" data-i18n="sg1">Backend</div>
-          <div class="stack-list">PHP · Laravel 10/12<br>Node.js · NestJS · Go<br>Python · Django<br>REST APIs · async processing</div>
-        </div>
-        <div class="stack-group reveal">
-          <div class="stack-group-title" data-i18n="sg2">Frontend</div>
-          <div class="stack-list">React · Vue · TypeScript<br>Flutter · React Native<br>Tailwind · shadcn/ui<br>JavaScript · jQuery
-          </div>
-        </div>
-        <div class="stack-group reveal">
-          <div class="stack-group-title" data-i18n="sg3">Data &amp; Infra</div>
-          <div class="stack-list">PostgreSQL · MySQL · MongoDB<br>SQL Server · MariaDB<br>Docker · GitHub Actions<br>Linux · Ubuntu</div>
-        </div>
-        <div class="stack-group reveal">
-          <div class="stack-group-title" data-i18n="sg4">Integrations</div>
-          <div class="stack-list">Google Vision · OpenAI API<br>Google OAuth · SePay<br>Telegram Bot · real-time<br>AI tools: Cursor, Claude, Gemini</div>
-        </div>
-        <div class="stack-group reveal">
-          <div class="stack-group-title" data-i18n="sg5">Architecture</div>
-          <div class="stack-list">Service-oriented design<br>Repository pattern<br>Event-driven systems<br>Query
-            optimisation</div>
-        </div>
-        <div class="stack-group reveal">
-          <div class="stack-group-title" data-i18n="sg6">Process</div>
-          <div class="stack-list">Technical leadership<br>Client requirements<br>AI-assisted planning/testing<br>Security investigation</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="background">
-    <div class="wrap">
-      <div class="eyebrow" data-i18n="bg_eyebrow">Background</div>
-      <div class="bg-row reveal">
-        <div class="bg-left">
-          <b data-i18n="bg0_t">Fullstack Engineer &amp; Tech Lead</b>
-          <div class="bg-sub">KM Digital Technology</div>
-        </div>
-        <div class="bg-date">Jul 2023 – Present</div>
-      </div>
-      <div class="bg-row reveal">
-        <div class="bg-left">
-          <b data-i18n="bg0b_t">Fullstack Developer</b>
-          <div class="bg-sub">Tourism Information Center</div>
-        </div>
-        <div class="bg-date">2021–2023</div>
-      </div>
-      <div class="bg-row reveal">
-        <div class="bg-left">
-          <b data-i18n="bg0c_t">Fullstack Developer</b>
-          <div class="bg-sub">TNK Solution &amp; Technology</div>
-        </div>
-        <div class="bg-date">2022–2023</div>
-      </div>
-      <div class="bg-row reveal">
-        <div class="bg-left">
-          <b data-i18n="bg1_t">B.Eng. Software Engineering</b>
-          <div class="bg-sub">Gia Dinh University</div>
-        </div>
-        <div class="bg-date">2019 — 2023</div>
-      </div>
-      <div class="bg-row reveal">
-        <div class="bg-left">
-          <b data-i18n="bg2_t">Consolation Prize, University Scientific Research</b>
-          <div class="bg-sub">Gia Dinh University</div>
-        </div>
-        <div class="bg-date">2022</div>
-      </div>
-    </div>
-  </section>
-
-  <footer id="contact">
-    <div class="wrap">
-      <h2 class="cta-title" data-i18n="cta_title">Have a system that needs building, fixing, or someone to own it end to
-        end?</h2>
-      <p class="cta-sub" data-i18n="cta_sub">I'm open to new engineering opportunities — full-time or contract.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:nmtworks.7250@gmail.com" id="btn-email" data-i18n="btn_email">Email
-          me</a>
-        <a class="btn btn-ghost" href="tel:+84399865429" id="btn-phone">+84 399 865 429</a>
-        <a class="btn btn-ghost" href="https://zalo.me/84399865429" target="_blank" rel="noopener" id="btn-zalo">Zalo ↗</a>
-        <a class="btn btn-ghost" href="https://wa.me/84399865429" target="_blank" rel="noopener" id="btn-whatsapp">WhatsApp ↗</a>
-        <a class="btn btn-ghost" href="https://fb.com/FakerHT" target="_blank" rel="noopener" id="btn-facebook">Facebook ↗</a>
+      <div class="eyebrow reveal" data-i18n="contact_eyebrow">Contact</div>
+      <h2 class="cta-title reveal" id="contact-title" data-i18n="cta_title">Have a system that needs building, fixing, or someone to own it end to end?</h2>
+      <p class="cta-sub reveal" data-i18n="cta_sub">I'm open to new engineering opportunities — full-time or contract.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="mailto:nmtworks.7250@gmail.com" id="btn-email" data-i18n="btn_email">Email me</a>
         <a class="btn btn-ghost" href="assets/Manh_Tuan_Nguyen_Middle_Fullstack_Engineer_CV.pdf" download target="_blank" rel="noopener"
           data-i18n="btn_resume" id="btn-resume">Full resume ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/cuibapn2014" target="_blank" rel="noopener"
-          id="btn-github">GitHub ↗</a>
       </div>
-      <div class="foot-social">
-        <a href="mailto:nmtworks.7250@gmail.com">nmtworks.7250@gmail.com</a>
-        <a href="tel:+84399865429">+84 399 865 429</a>
-        <a href="https://zalo.me/84399865429" target="_blank" rel="noopener">Zalo / WhatsApp: +84 399 865 429</a>
-        <a href="https://fb.com/FakerHT" target="_blank" rel="noopener">Facebook: fb.com/FakerHT</a>
-        <a href="https://nhatrototsaigon.com" target="_blank" rel="noopener">nhatrototsaigon.com ↗</a>
+
+      <!-- CV preview -->
+      <div class="cv-block reveal">
+        <div class="cv-head">
+          <div class="cv-head-text">
+            <div class="cv-title" data-i18n="cv_title">Resume</div>
+            <div class="cv-sub" data-i18n="cv_sub">Read it right here, or download the PDF to keep.</div>
+          </div>
+          <div class="cv-actions">
+            <a class="btn btn-ghost btn-sm" href="assets/Manh_Tuan_Nguyen_Middle_Fullstack_Engineer_CV.pdf" target="_blank" rel="noopener" data-i18n="cv_open">Open in new tab ↗</a>
+            <a class="btn btn-primary btn-sm" href="assets/Manh_Tuan_Nguyen_Middle_Fullstack_Engineer_CV.pdf" download data-i18n="cv_download">Download PDF ↓</a>
+          </div>
+        </div>
+        <div class="cv-pages" tabindex="0" role="region" aria-label="Resume preview">
+          <a class="cv-page" href="assets/Manh_Tuan_Nguyen_Middle_Fullstack_Engineer_CV.pdf" target="_blank" rel="noopener">
+            <img src="assets/cv/page-1.webp" width="910" height="1287" loading="lazy" decoding="async"
+              alt="Resume page 1 of 2 — profile, experience and selected projects">
+            <span class="cv-page-n">01 / 02</span>
+          </a>
+          <a class="cv-page" href="assets/Manh_Tuan_Nguyen_Middle_Fullstack_Engineer_CV.pdf" target="_blank" rel="noopener">
+            <img src="assets/cv/page-2.webp" width="910" height="1287" loading="lazy" decoding="async"
+              alt="Resume page 2 of 2 — skills, education and contact details">
+            <span class="cv-page-n">02 / 02</span>
+          </a>
+        </div>
       </div>
-      <div class="foot-bottom" data-i18n="foot_bottom">Manh Tuan Nguyen — Ho Chi Minh City, Vietnam</div>
+
+      <div class="channels">
+        <a class="channel" href="tel:+84399865429" id="btn-phone">
+          <span class="channel-k" data-i18n="ch_phone">Phone</span>
+          <span class="channel-v">+84 399 865 429</span>
+        </a>
+        <a class="channel" href="https://zalo.me/84399865429" target="_blank" rel="noopener" id="btn-zalo">
+          <span class="channel-k" data-i18n="ch_zalo">Zalo</span>
+          <span class="channel-v">+84 399 865 429</span>
+        </a>
+        <a class="channel" href="https://wa.me/84399865429" target="_blank" rel="noopener" id="btn-whatsapp">
+          <span class="channel-k" data-i18n="ch_whatsapp">WhatsApp</span>
+          <span class="channel-v">+84 399 865 429</span>
+        </a>
+        <a class="channel" href="https://fb.com/FakerHT" target="_blank" rel="noopener" id="btn-facebook">
+          <span class="channel-k" data-i18n="ch_facebook">Facebook</span>
+          <span class="channel-v">fb.com/FakerHT</span>
+        </a>
+        <a class="channel" href="https://github.com/cuibapn2014" target="_blank" rel="noopener" id="btn-github">
+          <span class="channel-k" data-i18n="ch_github">GitHub</span>
+          <span class="channel-v">github.com/cuibapn2014</span>
+        </a>
+        <a class="channel" href="https://nhatrototsaigon.com" target="_blank" rel="noopener">
+          <span class="channel-k" data-i18n="ch_web">Website</span>
+          <span class="channel-v">nhatrototsaigon.com ↗</span>
+        </a>
+      </div>
+
+      <div class="foot-bottom">
+        <span data-i18n="foot_bottom">Manh Tuan Nguyen — Ho Chi Minh City, Vietnam</span>
+        <span>© 2026</span>
+        <a class="back-top" href="#top"><span data-i18n="back_top">Back to top</span> ↑</a>
+      </div>
     </div>
   </footer>
 
   <script>
-    const els = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.08 });
-    els.forEach(el => io.observe(el));
+    /* ------------------------------------------------------------------
+       Reveal on scroll
+       ------------------------------------------------------------------ */
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+      els.forEach(el => io.observe(el));
+    })();
 
+    /* ------------------------------------------------------------------
+       Header state + scroll spy
+       ------------------------------------------------------------------ */
+    (function () {
+      const header = document.getElementById('site-header');
+      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 6);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const links = Array.from(document.querySelectorAll('.nav.links a, nav.links a'));
+      const targets = links
+        .map(link => {
+          const id = link.getAttribute('href');
+          const el = id && id.startsWith('#') ? document.querySelector(id) : null;
+          return el ? { link, el } : null;
+        })
+        .filter(Boolean);
+
+      if (!targets.length || !('IntersectionObserver' in window)) return;
+
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const item = targets.find(t => t.el === entry.target);
+          if (!item) return;
+          if (entry.isIntersecting) {
+            links.forEach(l => l.removeAttribute('aria-current'));
+            item.link.setAttribute('aria-current', 'true');
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+      targets.forEach(t => spy.observe(t.el));
+    })();
+
+    /* ------------------------------------------------------------------
+       Theme (light / dark)
+       The inline head script applies the stored choice before paint;
+       this wiring handles toggling and keeps the UI in sync.
+       ------------------------------------------------------------------ */
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      const meta = document.getElementById('theme-color');
+      const root = document.documentElement;
+      if (!btn) return;
+
+      const sync = (theme) => {
+        const light = theme === 'light';
+        btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+        btn.setAttribute('title', light ? 'Dark theme' : 'Light theme');
+        if (meta) meta.setAttribute('content', light ? '#F7F4EC' : '#0A0D0B');
+      };
+
+      sync(root.getAttribute('data-theme') || 'dark');
+
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        sync(next);
+        try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
+      });
+    })();
+
+    /* ------------------------------------------------------------------
+       Mobile navigation
+       ------------------------------------------------------------------ */
+    (function () {
+      const toggle = document.getElementById('nav-toggle');
+      const panel = document.getElementById('nav-panel');
+      if (!toggle || !panel) return;
+
+      const setOpen = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        panel.classList.toggle('open', open);
+      };
+
+      toggle.addEventListener('click', () => {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panel.classList.contains('open')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 860) setOpen(false);
+      });
+    })();
+
+    /* ------------------------------------------------------------------
+       Language (EN / VI)
+       The EN dictionary is captured from the rendered markup on load, so
+       the two languages never drift out of sync structurally.
+       ------------------------------------------------------------------ */
     const VI = {
       nav_work: "Dự án",
       nav_cap: "Tôi làm gì",
@@ -1146,6 +2515,9 @@
       hero_eyebrow: "Kỹ sư phần mềm Fullstack — TP. Hồ Chí Minh",
       hero_headline: "Tôi xây dựng phần mềm vận hành âm thầm phía sau —<br> <em>để doanh nghiệp phía trước không cần bận tâm đến nó.</em>",
       hero_sub: "Kỹ sư Fullstack và Team Lead xây dựng sản phẩm web/mobile với Laravel, NestJS, React và Flutter; dẫn dắt đội 5 người, tối ưu hiệu năng và ứng dụng AI trong quy trình kỹ thuật.",
+      hero_cta_work: "Xem dự án tiêu biểu",
+      hero_cta_contact: "Liên hệ với tôi",
+      hero_avail: "Đang mở cho cơ hội mới",
 
       meta_currently: "Hiện tại",
       meta_currently_val: "Kỹ sư Fullstack, KM Digital Technology",
@@ -1159,6 +2531,7 @@
       stat2: "Sản phẩm đã hoàn thiện",
       stat3: "Người dùng nền tảng",
       stat4: "Thời gian xử lý hành trình xe",
+      stat5: "Doanh nghiệp dùng nền tảng vận tải",
 
       work_eyebrow: "Dự án tiêu biểu",
       work_lede: "Các dự án tiêu biểu trong lĩnh vực điều hành du lịch, quản lý bất động sản, báo cáo du lịch, vận tải và ứng dụng chăm sóc thú cưng.",
@@ -1172,7 +2545,7 @@
       c1_media_cap: "Nền tảng đặt chỗ du lịch — dashboard web (trái) và ứng dụng Flutter (phải), chia sẻ trạng thái theo thời gian thực qua Socket.IO.",
 
       c2_title: "Xây dựng nền tảng đăng tin và quản lý bất động sản với thanh toán, nhật ký kiểm toán và quy trình AI hỗ trợ",
-      c2_role: "<b>Vai trò:</b> Lập trình viên Fullstack · <a href='https://nhatrototsaigon.com' target='_blank' rel='noopener' style='color:var(--teal);text-decoration:none;'>nhatrototsaigon.com</a> · 2024–2025",
+      c2_role: "<b>Vai trò:</b> Lập trình viên Fullstack · <a href='https://nhatrototsaigon.com' target='_blank' rel='noopener' class='inline-link'>nhatrototsaigon.com</a> · 2024–2025",
       c2_p1: "Người tìm phòng trọ tại TP. Hồ Chí Minh thường phụ thuộc vào nhóm Facebook và cuộc gọi điện thoại — trải nghiệm rời rạc và chậm chạp. Tôi xây dựng một nền tảng đăng tin cho thuê chuyên dụng: chủ nhà đăng phòng, người thuê tìm kiếm theo quận, loại phòng, mức giá, lưu tin yêu thích và đặt lịch xem phòng trực tiếp.",
       c2_p2: "Nền tảng bao gồm dashboard quản lý tin cho chủ nhà, pipeline xử lý ảnh qua Cloudinary (tự động resize, chuyển đổi WebP, lazy-load thumbnail), đăng nhập Google OAuth, quản lý cuộc hẹn, tính năng lưu tin yêu thích và trang danh sách tối ưu SEO. Nền tảng còn có ví điểm, xử lý thanh toán SePay và gợi ý thẻ bằng OpenAI.",
       c2_result: "<strong>Kết quả:</strong> marketplace sản xuất thực tế xử lý toàn bộ quy trình từ chủ nhà đến người thuê, với xác thực webhook thanh toán, xử lý idempotency và lịch sử điều chỉnh số dư.",
@@ -1181,7 +2554,7 @@
       c2_media_cap2: "\"Top phòng xem nhiều\" — thẻ tin đăng với ảnh phòng thực tế, giá VND/tháng và nhãn quận.",
 
       c3_title: "Hệ thống quản lý nhà trọ tích hợp ví điểm, thanh toán SePay và chuỗi kiểm toán đầy đủ",
-      c3_role: "<b>Vai trò:</b> Lập trình viên Fullstack · <a href='https://admin.nhatrototsaigon.com' target='_blank' rel='noopener' style='color:var(--teal);text-decoration:none;'>admin.nhatrototsaigon.com</a> · 2024–2025",
+      c3_role: "<b>Vai trò:</b> Lập trình viên Fullstack · <a href='https://admin.nhatrototsaigon.com' target='_blank' rel='noopener' class='inline-link'>admin.nhatrototsaigon.com</a> · 2024–2025",
       c3_p1: "Chủ nhà quản lý nhiều phòng trọ cần một công cụ duy nhất để kiểm soát ai được đăng tin, thời gian đẩy tin còn lại và luồng thanh toán. Hệ thống sử dụng ví điểm — chủ nhà mua điểm, chi điểm để đẩy tin lên top trong 10, 15, 30 hoặc 60 ngày.",
       c3_p2: "Tôi xây dựng tích hợp thanh toán đầy đủ với SePay (xác thực webhook, xử lý idempotency), sổ cái điểm với 6 loại giao dịch, panel admin điều chỉnh số dư bất kỳ người dùng với bắt buộc ghi nhật ký kiểm toán, thông báo Telegram cho thanh toán mới và tính năng gợi ý tag hỗ trợ AI qua OpenAI.",
       c3_quote: "Mọi hành động admin — kể cả điều chỉnh điểm thủ công — đều được ghi lại với admin_id, lý do và timestamp. Không có gì xảy ra mà không có bản ghi.",
@@ -1205,6 +2578,7 @@
       pet_desc: "Dẫn dắt thêm một lập trình viên và trực tiếp phát triển ứng dụng React Native cho Android/iOS, giúp khách hàng resort theo dõi thú cưng trong thời gian chăm sóc hoặc lưu trú. Tích hợp ứng dụng với hệ thống quản lý Django và MongoDB.",
       pet_result: "<strong>Kết quả:</strong> triển khai quyền camera theo từng tài nguyên, gắn với trạng thái dịch vụ/lưu trú của thú cưng; hỗ trợ phát hành trên Google Play và Apple App Store.",
       pet_tech: "<b>Công nghệ:</b> React Native, Django, MongoDB",
+
       c5_title: "Giảm thời gian xử lý dữ liệu hành trình xe từ 20 giây xuống 4,62 giây",
       c5_role: "<b>Vai trò:</b> Lập trình viên Fullstack · TNK Solution &amp; Technology · 2022–2023",
       c5_p1: "Hơn 100 doanh nghiệp vận tải sử dụng nền tảng này mỗi ngày để quản lý hoạt động — và khi dữ liệu tăng lên, hệ thống bắt đầu chậm đi đúng vào những thời điểm cần nhanh nhất.",
@@ -1240,16 +2614,29 @@
       bg1_t: "Cử nhân Kỹ thuật Phần mềm",
       bg2_t: "Giải Khuyến khích, Nghiên cứu Khoa học cấp Trường",
 
+      contact_eyebrow: "Liên hệ",
       cta_title: "Bạn có một hệ thống cần xây dựng, sửa chữa, hoặc cần người phụ trách toàn bộ?",
       cta_sub: "Tôi sẵn sàng trao đổi về các cơ hội việc làm mới — toàn thời gian hoặc hợp đồng.",
       btn_email: "Gửi email",
       btn_resume: "Xem CV đầy đủ ↗",
+      cv_title: "Hồ sơ năng lực",
+      cv_sub: "Đọc ngay tại đây, hoặc tải PDF về để lưu.",
+      cv_open: "Mở tab mới ↗",
+      cv_download: "Tải PDF ↓",
+      ch_phone: "Điện thoại",
+      ch_zalo: "Zalo",
+      ch_whatsapp: "WhatsApp",
+      ch_facebook: "Facebook",
+      ch_github: "GitHub",
+      ch_web: "Website",
       foot_bottom: "Manh Tuan Nguyen — TP. Hồ Chí Minh, Việt Nam",
+      back_top: "Lên đầu trang"
     };
 
     const EN = {};
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      EN[el.getAttribute('data-i18n')] = el.innerHTML;
+      const key = el.getAttribute('data-i18n');
+      if (!(key in EN)) EN[key] = el.innerHTML;
     });
 
     function setLang(lang) {
@@ -1260,13 +2647,18 @@
       });
       document.documentElement.setAttribute('lang', lang);
       document.querySelectorAll('.lang-btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        const active = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
+      try { localStorage.setItem('lang', lang); } catch (e) { /* storage unavailable */ }
     }
 
     (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) { /* storage unavailable */ }
       const browserVi = navigator.language && navigator.language.toLowerCase().startsWith('vi');
-      if (browserVi) setLang('vi');
+      if (saved === 'vi' || (!saved && browserVi)) setLang('vi');
     })();
   </script>
 </body>
